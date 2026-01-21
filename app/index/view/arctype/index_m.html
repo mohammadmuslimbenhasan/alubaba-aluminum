@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head id="Head1">
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0;" name="viewport" />
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=0;" />
+<meta content="yes" name="apple-mobile-web-app-capable" />
+<meta content="black" name="apple-mobile-web-app-status-bar-style" />
+<meta content="telephone=no" name="format-detection" />
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>{$type.title}_{$syscon.webname}</title>
+<meta name="keywords" content="{$type.title},{$syscon.keywords}" />
+<meta name="description" content="{$syscon.description}" />
+<link href="/m/skin/css/reset.css" rel="stylesheet" type="text/css" />
+<link href="/m/skin/css/common.css" rel="stylesheet" type="text/css" />
+<link href="/m/skin/css/prlist.css" rel="stylesheet" type="text/css" />
+<link type="text/css" rel="stylesheet" href="/m/skin/css/fontsstyle.css" />
+<script type="text/javascript" src="/m/skin/js/prefixfree.min.js"></script>
+<script type="text/javascript" src="/m/skin/js/jquery.js"></script>
+<script type="text/javascript" src="/m/skin/js/sdw_mobile.js"></script>
+<script src="/m/skin/js/tools.js"></script>
+</head>
+<body>
+{include file="common/head_m"/}
+{include file="common/topnav_m"/}
+{include file="common/nav_m"/}
+<div class="nyContent">
+  <div class="m-con-2">
+    {foreach $data as $item}
+    <a title="{$item.title}" href="/article/{$item.id}.html" class="s-babg">
+    <dl class="prolistbgfa">
+      <h3 class="s-wc"> {$item.title}</h3>
+      <p>{$item.desc|mb_substr=0,30,'utf-8'}...</p>
+      <span></span>
+      <div class="clear"></div>
+    </dl>
+    </a>
+    {/foreach}
+    <div class="pagess">
+      {$data|raw}
+    </div>  
+  </div>
+</div>
+{include file="common/footer_m"/}
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=EmulateIE7" />
+<title>{$data.title}_{$syscon.webname}</title>
+<meta name="keywords" content="{$data.title},{$syscon.keywords}" />
+<meta name="description" content="{$syscon.description}" />
+<LINK rel=stylesheet type=text/css href="/skin/css/style.css">
+<link rel="stylesheet" href="/skin/css/animate.min.css">
+<script type="text/javascript" src="/skin/js/jquery-1.5.1.min.js"></script>
+</head>
+<body>
+{include file="common/head"/}
+{include file="common/banner"/}
+<div class="main">
+  <div class="content wow slideInRight">
+    <div class="net">
+      <h1>{$data.title}</h1>
+    </div>
+    <div class="pub"></div>
+    <div class="product_content">
+      {$type.topcon|raw}
+      {$data.body|raw}
+      {$type.bottomcon|raw}
+    </div>
+    <div class="info_next">
+      {if condition="$prev"}
+      上一篇：<a href='/article/{$prev.id}'>{$prev.title}</a> 
+      {else /}
+      <span>上一篇：暂时没有了~</span>
+      {/if}
+    </div>
+    <div class="info_next">
+      {if condition="$next"}
+      下一篇：<a href='/article/{$next.id}'>{$next.title}</a> 
+      {else /}
+      <span>下一篇：暂时没有了~</span>
+      {/if}
+    </div>
+  </div>
+</div>
+<div class="sort_list wow slideInRight">
+  <a href="#top" >返回头部</a> </div>
+<div class="clear"></div>
+{include file="common/footer"/}
+</body>
+</html>

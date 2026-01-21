@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>导航链接</title>
+  <meta name="renderer" content="webkit">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="/static/layui/css/layui.css">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<div class="layui-layout layui-layout-admin">
+  {include file="common/head"/}
+  <div class="layui-body">
+    <!-- 内容主体区域 -->
+    <div class="layui-card">
+      <div class="layui-card-header box-header">
+        <a class="layui-btn" href="/{$path}/navlist/create">添加导航链接</a>
+        {include file="common/total"/}
+        <form  class="layui-form search-box">
+          <div class="layui-inline">
+             <input type="text" name="keywords" placeholder="请输入关键词" class="layui-input keywords" value="{$keys.keywords}">
+          </div>
+          <button class="layui-btn" lay-submit="">搜 索</button>
+          <a class="layui-btn" href="/{$path}/navlist">返回</a>
+        </form>
+      </div>
+      <div class="layui-card-body">
+        <form  class="layui-form" method="post">
+          <table class="layui-table">
+            <colgroup>
+              <col width="50">
+              <col>
+            </colgroup>
+            <thead>
+              <tr>
+                <th><input type="checkbox" name="layTableCheckbox" lay-skin="primary" lay-filter="layTableAllChoose"></th>
+                <th>ID</th>
+                <th>导航名称</th>
+                <th>导航图标</th>
+                <th>导航链接地址</th>
+                <th>创建时间</th>
+                <th class="w100">状态</th>
+                <th>排序</th>
+                <th>操作</th>
+              </tr> 
+            </thead>
+            {foreach $data as $key=>$item}
+            <tbody>
+              <tr>
+                <td><input type="checkbox" class="checkbox" name="layTableCheckbox[]" value="{$item.id}" lay-skin="primary"></td>
+                <td>{$item.id}</td>
+                <td>{$item.title}</td>
+                <td>{$item.icon}</td>
+                <td>{$item.url}</td>
+                <td>{$item.create_time|date="Y-m-d H:i:s"}</td>
+                <td class="layui-form"><input type="checkbox" name="status" lay-skin="switch" dataurl="/{$path}/navlist/status/{$item.id}" dataid="{$item.id}" lay-filter="status" status="{$item.status}" lay-text="显示|隐藏" {if $item.status == 1}checked{/if}></td>
+                <td><input type="text" class="layui-input input-sort" name="sort" value="{$item.sort}" dataid="{$item.id}" dataurl="/{$path}/navlist/sort/{$item.id}"></td>
+                <td class="czbtnbox">
+                  <a class="layui-btn layui-btn-normal layui-btn-sm" href="/{$path}/navlist/{$item.id}/edit"><i class="layui-icon layui-icon-edit"></i>编辑</a>
+                  <a class="layui-btn layui-btn-danger layui-btn-sm del" href="/{$path}/navlist/{$item.id}"><i class="layui-icon layui-icon-delete"></i>删除</a>
+                </td>
+              </tr>
+            </tbody>
+            {/foreach}
+          </table>
+          <!-- 分页 -->
+          {include file="common/page"/}
+          <div class="clear"></div>
+        </form>
+      </div>
+    </div>
+    <!-- 内容主体区域 -->
+  </div>
+</div>
+{include file="common/footer"/}
+</body>
+</html>

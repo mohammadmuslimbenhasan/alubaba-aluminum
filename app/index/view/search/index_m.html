@@ -1,0 +1,56 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui" />
+<meta name="format-detection" content="telephone=no" />
+<title>{$keywords}_{$syscon.webname}</title>
+<meta name="keywords" content="{$syscon.keywords}" />
+<meta name="description" content="{$syscon.description}" />
+<link rel="stylesheet" type="text/css" href="/m/skin/css/common.css" /><!--手机菜单-->
+<link rel="stylesheet" type="text/css" href="/m/skin/css/nav.css" />
+<link rel="stylesheet" type="text/css" href="/m/skin/css/main.css" />
+<script type="text/javascript" src="/m/skin/js/jquery-2.1.1.min.js"></script>
+<script type="text/javascript" src="/m/skin/js/nav.js"></script><!--banner-->
+<link rel="stylesheet" type="text/css" href="/m/skin/css/styles.css" />
+<script type="text/javascript" src="/m/skin/js/jquery-1.8.3.min.js"></script>
+<script type="text/javascript" src="/m/skin/js/banner.js"></script>
+</head>
+<body>
+{include file="common/head_m"/} 
+<!--内页开始--> 
+<div style="clear: both;height:3.5rem;"></div>
+<!--面包屑-->
+<div class="Crumb">
+  您当前位置：<a href="/">首页</a> - 搜索“{$keywords}”的结果
+</div>
+<!--内页分类-->
+<div class="m-list">
+  {foreach $nav as $key => $item}
+  <a href="/arctype/{$item.id}.html" title="{$item.title}">{$item.title}</a>
+  {/foreach}
+</div>
+<!--内页内容-->
+<div class="in-content">
+  <ul class="BusinessShow">
+    {foreach $data as $item}
+    <li>
+      <a href="/article/{$item.id}.html" title="{$item.title}">
+        <div class="ShowImg">
+          <img src="{$item.litpic}" alt="{$item.title}"/>
+        </div>
+        <div class="ShowName">{$item.title}</div>
+      </a>
+    </li>
+    {/foreach}
+  </ul>
+</div>
+<!--内页页码-->
+<div class="dede_pages">
+  <ul>
+    {$data|raw}
+  </ul> 
+</div>
+{include file="common/footer_m"/}
+</body>
+</html>

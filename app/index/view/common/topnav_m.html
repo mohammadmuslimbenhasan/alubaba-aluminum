@@ -1,0 +1,9 @@
+<!--导航开始-->
+<nav> 
+  <a href="/">网站首页</a>
+  {foreach $nav as $key => $item}
+  {if in_array($item.id,array('1','2','3','4','5','6','7'))}
+  <a href="/arctype/{$item.id}.html">{$item.title}</a>
+  {/if}
+  {/foreach}
+</nav>

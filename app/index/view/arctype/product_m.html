@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0;" name="viewport" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black" />
+<meta name="format-detection" content="telephone=no" />
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>{$type.title}_{$syscon.webname}</title>
+<meta name="keywords" content="{$type.title},{$syscon.keywords}" />
+<meta name="description" content="{$syscon.description}" />
+<link href="/m/skin/css/fontsstyle.css" rel="stylesheet" type="text/css" />
+<link href="/m/skin/css/reset.css" rel="stylesheet" type="text/css" />
+<link href="/m/skin/css/common.css" rel="stylesheet" type="text/css" />
+<link href="/m/skin/css/prlist.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript" src="/m/skin/js/jquery.js"></script>
+<script type="text/javascript" src="/m/skin/js/prefixfree.min.js"></script>
+<script type="text/javascript" src="/m/skin/js/sdw_mobile.js"></script>
+<script src="/m/skin/js/tools.js"></script>
+</head>
+<body>
+{include file="common/head_m"/}
+{include file="common/topnav_m"/}
+{include file="common/nav_m"/}
+<div class="productLayout">
+  {foreach $data as $item}
+  <dl>
+    <dt><a href="/article/{$item.id}.html" title="{$item.title}"> <img src="{$item.litpic}" alt="{$item.title}" width="100%" /></a></dt>
+    <dd>
+      <h5>{$item.title}</h5>
+    </dd>
+  </dl>
+  {/foreach}
+  <div class='clear'></div> 
+  <div class="clear"></div> 
+<div class="pagess">
+  {$data|raw}
+</div>
+{include file="common/footer_m"/}
+</body>
+</html>

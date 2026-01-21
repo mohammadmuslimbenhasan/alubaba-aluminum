@@ -1,0 +1,57 @@
+<form  class="layui-form search-box">
+  <div class="layui-inline">
+    <label class="layui-form-label">选择时间：</label>
+    <div class="layui-input-inline">
+      <input type="text" name="time" class="layui-input" id="time" placeholder="请选择日期" readonly="readonly" value="{$keys.time}">
+    </div>
+  </div>
+  <div class="layui-inline">
+    <input type="text" name="keywords" placeholder="关键词搜索" class="layui-input keywords" value="{$keys.keywords}">
+  </div>
+  <button class="layui-btn" id="subbutton" lay-submit="">搜 索</button>
+  <a class="layui-btn" href="/{$path}/links">返回</a>
+</form>
+
+
+<!-- 控制器文件
+public function index(Request $request)
+{
+    $keys = ['time' => '', 'keywords' => ''];
+    View::assign('keys', $keys);
+    $keys = $request->get();
+    if ($keys != null) {
+        $where = [];
+        // 时间段检测
+        if (isset($keys['time'])) {
+            if ($keys['time'] != null) {
+                $time1 = substr($keys['time'],0,10);
+                $time2 = substr($keys['time'],-10,10);
+                $time2 = date("Y-m-d", strtotime($time2) + 86400);
+            }else{
+                $time1 = "2024-01-01";
+                $time2 = date("Y-m-d",strtotime("+1 day"));
+                $keys['time'] = '';
+            }
+        }else{
+            $time1 = "2024-01-01";
+            $time2 = date("Y-m-d",strtotime("+1 day"));
+            $keys['time'] = '';
+        }
+        // 关键词检测
+        if (isset($keys['keywords']) and $keys['keywords'] != null) {
+            $where[] = ['id|title|desc', 'like', '%' . $keys['keywords'] . '%'];
+        }else{
+            $keys['keywords'] = '';
+        }
+        View::assign('keys', $keys);
+        // 数据查询
+        $data = NoticeModel::where($where)->whereBetweenTime('create_time', $time1,$time2)->order('id', 'desc')->paginate(['list_rows' => 10, 'query' => $keys]);
+        View::assign('data', $data);
+        return View::fetch();
+    }
+    $data = NoticeModel::order('id', 'desc')->paginate(13);
+    View::assign('data', $data);
+    return View::fetch();
+}
+
+ -->

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>参数列表</title>
+  <meta name="renderer" content="webkit">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="/static/layui/css/layui.css">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<div class="layui-layout layui-layout-admin">
+  {include file="common/head"/}
+  <div class="layui-body">
+    <!-- 内容主体区域 -->
+    <div class="layui-card">
+      <div class="layui-card-header box-header">
+        <a class="layui-btn layuiadmin-btn-list" href="/{$path}/syscon/create">添加参数</a>
+      </div>
+      <div class="layui-card-body">
+        <table class="layui-table min-table">
+          <colgroup>
+            <col width="40">
+            <col width="140">
+            <col width="800">
+            <col width="100">
+            <col width="100">
+            <col width="100">
+            <col width="50">
+          </colgroup>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>参数名称</th>
+              <th class="mw250">参数值</th>
+              <th>字段名称</th>
+              <th>字段类型</th>
+              <th>修改时间</th>
+              <th>排序</th>
+            </tr> 
+          </thead>
+          {foreach $data as $key=>$item}
+          <tbody>
+            <tr>
+              <form class="layui-form " id="form{$item.id}">
+              <td>{$item.id}</td>
+              <td class="tr">{$item.title}：</td>
+              {if ($item.type == "textarea")}
+              <td><textarea name="value" placeholder="请输入内容" dataurl="/{$path}/syscon/{$item.id}" dataid="{$item.id}" class="layui-textarea value">{$item.value}</textarea>{else /}
+              <td><input type="text" name="value" value="{$item.value}" dataurl="/{$path}/syscon/{$item.id}" dataid="{$item.id}" class="layui-input value"></td>{/if}
+              <td>{$item.field}</td>
+              <td>{$item.type}</td>
+              <td>{$item.update_time|date="Y-m-d"}</td>
+              <td><input type="text" class="layui-input input-sort" name="sort" value="{$item.sort}" dataid="{$item.id}" dataurl="/{$path}/syscon/sort/{$item.id}"></td>
+              </form>
+            </tr>
+          </tbody>
+          {/foreach}
+        </table>
+      </div>
+      <!-- 分页 -->
+      {include file="common/page"/}
+    </div>
+    <!-- 内容主体区域 -->
+  </div>
+</div>
+{include file="common/footer"/}
+</body>
+</html>

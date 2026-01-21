@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <title>留言列表</title>
+  <meta name="renderer" content="webkit">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="/static/layui/css/layui.css">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body>
+  <div class="layui-layout layui-layout-admin">
+    {include file="common/head"/}
+    <div class="layui-body">
+      <!-- 内容主体区域 -->
+      <div class="layui-card">
+        <div class="layui-card-header box-header">
+          <a class="layui-btn layuiadmin-btn-list layui-btn-danger isread" dataurl="/{$path}/message/allread">全部标记已读</a>
+          <button class="layui-btn layui-btn-primary total-btn">共：<span>{$data->total()}</span> 条</button>
+          <form class="layui-form search-box">
+            <div class="layui-inline">
+              <label class="layui-form-label">选择时间：</label>
+              <div class="layui-input-inline">
+                <input type="text" name="time" class="layui-input" id="time" placeholder="请选择日期" readonly="readonly"
+                  value="{$keys.time}">
+              </div>
+            </div>
+            <div class="layui-inline">
+              <input type="text" name="keywords" placeholder="请输入关键词" class="layui-input keywords"
+                value="{$keys.keywords}">
+            </div>
+            <button class="layui-btn" lay-submit="">搜 索</button>
+            <a class="layui-btn" href="/{$path}/message">返回</a>
+          </form>
+        </div>
+        <div class="layui-card-body">
+          <form class="layui-form" method="post">
+            <table class="layui-table">
+              <colgroup>
+                <col width="50">
+                <col>
+              </colgroup>
+              <thead>
+                <tr>
+                  <th><input type="checkbox" name="layTableCheckbox" lay-skin="primary" lay-filter="layTableAllChoose">
+                  </th>
+                  <th>ID</th>
+                  <th>姓名</th>
+                  <!-- <th>电话</th> -->
+                  <th>邮箱</th>
+                  <th>留言内容</th>
+                  <th>留言时间</th>
+                  <th>IP地址</th>
+                  <th>状态</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              {foreach $data as $key=>$item}
+              <tbody>
+                <tr>
+                  <td><input type="checkbox" class="checkbox" name="layTableCheckbox[]" value="{$item.id}"
+                      lay-skin="primary"></td>
+                  <td>{$item.id}</td>
+                  <td>{$item.name}</td>
+                  <!-- <td>{$item.tell}</td> -->
+                  <td>{$item.email}</td>
+                  <td>{$item.message}</td>
+                  <td>{$item.create_time|date="Y-m-d H:i:s"}</td>
+                  <td>{$item.ip}</td>
+                  <td>{if $item.type == 0}<span class="red">未读</span>{else/}
+                    <span class="green">已读</span>{/if}
+                  </td>
+                  <td class="czbtnbox">
+                    {if $item.type == 0}
+                    <a class="layui-btn layui-btn-danger layui-btn-sm isread"
+                      dataurl="/{$path}/message/isread/{$item.id}"><i class="layui-icon layui-icon-ok"></i>标记已读</a>
+                    {else/}
+                    <button type="button" class="layui-btn layui-btn-sm layui-btn-disabled"><i
+                        class="layui-icon layui-icon-face-smile-fine"></i>已经阅读</button>
+                    {/if}
+                    <a class="layui-btn layui-btn-danger layui-btn-sm del" href="/{$path}/message/{$item.id}"><i
+                        class="layui-icon layui-icon-delete"></i>删除</a>
+                  </td>
+                </tr>
+              </tbody>
+              {/foreach}
+            </table>
+            <!-- 分页 -->
+            {include file="common/page"/}
+            <div class="deleteall">
+              <input type="hidden" name="db" value="message">
+              <button class="layui-btn layui-btn-danger" id="deleteall" dataurl="/{$path}/pub/deleteall">批量删除</button>
+            </div>
+            <div class="clear"></div>
+          </form>
+        </div>
+      </div>
+      <!-- 内容主体区域 -->
+    </div>
+  </div>
+  {include file="common/footer"/}
+</body>
+
+</html>

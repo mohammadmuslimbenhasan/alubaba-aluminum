@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>批量添加图片文章</title>
+  <meta name="renderer" content="webkit">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="/static/layui/css/layui.css">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<div class="layui-layout layui-layout-admin">
+  {include file="common/head"/}
+  <div class="layui-body">
+    <!-- 内容主体区域 -->
+    <div class="layui-card">
+      <div class="layui-card-header box-header">
+        批量添加图片文章
+        <span class="red pl25">* 使用图片名称时：1、图片名称开头是数字的话需要在数字前面加点。2、名称中不能出现（ 括号 ）。</span>
+      </div>
+      <div class="layui-card-body">
+        <form class="layui-form">
+          <div class="layui-form-item">
+            <label class="layui-form-label">所属栏目：</label>
+            <div class="layui-input-inline">
+              <select class="arctype_id" name="arctype_id" lay-filter="arctype">
+                {foreach $datatype as $key=>$item}
+                {if $item->getData('type') != 5}
+                <option class="arctype_id{$item.id}" data="{$item.title}" value="{$item.id}" {if $arctype_id == $item.id}selected{/if}>{if $item.level != 0}|{else /}{/if}<?php echo str_repeat('-',$item['level']*4)?>{$item.title}</option>
+                {/if}
+                {/foreach}
+              </select>
+            </div>
+          </div>
+          <div class="layui-form-item">
+            <label class="layui-form-label">标题设置：</label>
+            <div class="layui-input-block w600">
+                <input type="radio" name="type" class="type1" lay-filter="type1" value="1" title="统一标题" checked>
+                <input type="radio" name="type" class="type2" lay-filter="type2" value="2" title="图片名称">
+            </div>
+          </div>
+          <div class="layui-form-item">
+            <label class="layui-form-label">文章标题：</label>
+            <div class="layui-input-block">
+              <input type="text" id="title" name="title" lay-verify="" autocomplete="off" placeholder="请输入文章标题" class="layui-input" value="{$title}">
+            </div>
+          </div>
+          <div class="layui-form-item" id="pics">
+            <div class="layui-form-label">多图上传：</div>
+            <div class="layui-input-block wbf80">
+              <div class="layui-upload">
+                <button type="button" class="layui-btn layui-btn-normal pull-left litpics"><i class="layui-icon layui-icon-upload"></i>多图上传</button>
+                <div class="pic-more">
+                  <ul class="pic-more-upload-list" id="slide-pc-priview">
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="line-footer"></div>
+          <div class="layui-footer footer-btn">
+            <button class="layui-btn" id="save" dataurl="/{$path}/article/saveall">立即提交</button>
+            <button type="reset" class="layui-btn layui-btn-primary">重置</button>
+            <a class="layui-btn" href="/{$path}/arctype">返回</a>
+          </div>
+        </form>
+      </div>
+    <!-- 内容主体区域 -->
+  </div>
+</div>
+{include file="common/footer"/}
+<script>
+// select监听添加父节点
+layui.use(['form'], function() {
+  form=layui.form;
+  form.on('select(arctype)', function(data){
+    var val = data.value;
+    var cl = '.arctype_id'+ val;
+    var title = $(cl).attr('data');
+    $('#title').val(title);
+    return false;
+  });
+});
+</script>
+<script>
+// layui多图上传litipics
+layui.use('upload', function(){
+  var upload = layui.upload;
+  var litpics = [];
+  //执行实例
+  var uploadInst = upload.render({
+    elem: '.litpics' //绑定元素
+    ,url: '/{$path}/layuiupload/uploadpic' //上传接口
+    ,accept: 'images' //允许上传的文件类型
+    ,number: 100 //上传的数量
+    ,size: 10240 //文件大小（KB）
+    ,exts: 'jpg|png|jpeg' // 文件格式
+    ,multiple: true //是否允许选择多个文件
+    ,auto: true //选定文件后是否自动上传
+    ,choose: function(obj) {
+      var files = this.files = obj.pushFile(); //将每次选择的文件追加到文件队列
+    }
+    ,before: function(obj) {
+      layer.msg('图片上传中...', {
+          icon: 16,
+          shade: 0.01,
+          time: 0
+        });
+    }
+    ,done: function(res,index){
+      delete this.files[index]//移除队列中文件 ---这很重要防止之前的图片重复上传
+      // 获取indexid并组合数组
+      var num = index.indexOf('-');
+      var id = index.substring(num + 1);
+      var arr = [];
+      arr.id = id;
+      arr.msg = res.msg;
+      arr.filename = res.filename;
+      litpics.push(arr);
+      if(res.status == 0) {
+        return layer.msg(res.msg);
+      }
+    }
+    ,allDone: function(obj){ //多文件上传完毕后的状态回调
+      // 数组排序
+      litpics.sort((a, b) => {
+        if (a.id < b.id) {
+          return -1;
+        }
+        if (a.id > b.id) {
+          return 1;
+        }
+        return 0;
+      });
+      litpics.forEach((item, index) => {
+        $('#slide-pc-priview').append('<li class="item_img"><div class="operate"><i class="toleft layui-icon"></i><i class="toright layui-icon"></i><i  class="close layui-icon"></i></div><img src="' + item.msg + '" class="img" ><input type="hidden" name="litpics[]" value="' + item.msg + '" /><input type="hidden" name="name[]" value="' + item.filename + '" /></li>');
+      });
+      litpics = []; // 清空lipics
+      layer.close(layer.msg()); //关闭上传提示窗口
+    }
+  });
+});
+//点击多图上传的X,删除当前的图片    
+$("body").on("click",".close",function(){
+  $(this).closest("li").remove();
+});
+//多图上传点击<>左右移动图片
+$("body").on("click",".pic-more ul li .toleft",function(){
+  var li_index=$(this).closest("li").index();
+  if(li_index>=1){
+    $(this).closest("li").insertBefore($(this).closest("ul").find("li").eq(Number(li_index)-1));
+  }
+});
+$("body").on("click",".pic-more ul li .toright",function(){
+  var li_index=$(this).closest("li").index();
+  $(this).closest("li").insertAfter($(this).closest("ul").find("li").eq(Number(li_index)+1));
+});
+</script>
+<script>
+// 文章名称选择
+layui.use('form', function(){
+  var form = layui.form;
+  form.on('radio(type1)', function(data){
+    $('#title').removeClass("none");
+  });
+  form.on('radio(type2)', function(data){
+    $('#title').addClass("none");
+  });
+});
+</script>
+
+</body>
+</html>

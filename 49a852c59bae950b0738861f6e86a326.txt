@@ -1,0 +1,28 @@
+<IfModule mod_rewrite.c>
+  Options +FollowSymlinks -Multiviews
+  RewriteEngine On
+
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteRule ^(.*)$ index.php [L,E=PATH_INFO:$1]
+</IfModule>
+
+
+
+
+
+
+
+https://
+wss://
+https://
+https://
+udp://
+tcp://
+
+
+1、权限修改
+2、顶部导航修改
+3、常用功能修改
+4、修改管理系统名称
+

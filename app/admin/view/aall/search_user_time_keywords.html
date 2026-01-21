@@ -1,0 +1,77 @@
+<form  class="layui-form search-box">
+  <div class="layui-inline">
+    <label class="layui-form-label">会员：</label>
+    <div class="layui-inline">
+      <select name="user_id" lay-search>
+        <option value="" selected>全部会员</option>
+        {foreach $user as $key=>$item}
+        <option value="{$item.id}" {if $item.id == $keys.user_id}selected{/if}>{$item.name}-{$item.mobile}</option>
+        {/foreach}
+      </select>
+    </div>
+  </div>
+  <div class="layui-inline">
+    <label class="layui-form-label">选择时间：</label>
+    <div class="layui-input-inline">
+      <input type="text" name="time" class="layui-input" id="time" placeholder="请选择日期" readonly="readonly" value="{$keys.time}">
+    </div>
+  </div>
+  <div class="layui-inline">
+    <input type="text" name="keywords" placeholder="请输入关键词" class="layui-input keywords" value="{$keys.keywords}">
+  </div>
+  <button class="layui-btn" lay-submit="">搜 索</button>
+  <a class="layui-btn" href="/{$path}/message">返回</a>
+</form>
+
+
+<!-- 控制器文件
+public function index(Request $request)
+{
+    // 获取会员
+    $user = UserModel::order('id', 'desc')->select();
+    View::assign('user', $user);
+    $keys = ['time' => '','keywords' => '','user_id' => ''];
+    View::assign('keys', $keys);
+    $keys = $request->get();
+    if ($keys != null) {
+        $where = [];
+        // 用户
+        if (isset($keys['user_id']) and $keys['user_id'] != null) {
+            $where[] = ['user_id', '=', $keys['user_id']];
+        }else{
+            $keys['user_id'] = '';
+        }
+        // 时间段检测
+        if (isset($keys['time'])) {
+            if ($keys['time'] != null) {
+                $time1 = substr($keys['time'],0,10);
+                $time2 = substr($keys['time'],-10,10);
+                $time2 = date("Y-m-d", strtotime($time2) + 86400);
+            }else{
+                $time1 = "2024-01-01";
+                $time2 = date("Y-m-d",strtotime("+1 day"));
+                $keys['time'] = '';
+            }
+        }else{
+            $time1 = "2024-01-01";
+            $time2 = date("Y-m-d",strtotime("+1 day"));
+            $keys['time'] = '';
+        }
+        // 关键词检测
+        if (isset($keys['keywords']) and $keys['keywords'] != null) {
+            $where[] = ['id|name|tell|message', 'like', '%' . $keys['keywords'] . '%'];
+        }else{
+            $keys['keywords'] = '';
+        }
+        View::assign('keys', $keys);
+        // 数据查询
+        $data = MessageModel::where($where)->whereBetweenTime('create_time', $time1,$time2)->order('id', 'desc')->paginate(['list_rows' => 10,'query'=>$keys]);
+        View::assign('data', $data);
+        return View::fetch();
+    }
+    $data = MessageModel::order('id', 'desc')->paginate(13);
+    View::assign('data', $data);
+    return View::fetch();
+}
+
+ -->

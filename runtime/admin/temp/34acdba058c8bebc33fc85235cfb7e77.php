@@ -1,0 +1,111 @@
+<?php /*a:4:{s:58:"/www/wwwroot/sd7.hdcms.top/app/admin/view/index/index.html";i:1744874080;s:58:"/www/wwwroot/sd7.hdcms.top/app/admin/view/common/head.html";i:1767746253;s:61:"/www/wwwroot/sd7.hdcms.top/app/admin/view/common/authnav.html";i:1748593824;s:60:"/www/wwwroot/sd7.hdcms.top/app/admin/view/common/footer.html";i:1725541954;}*/ ?>
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title><?php echo htmlentities($sys['title']); ?>-后台管理系统</title>
+  <meta name="renderer" content="webkit">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="/static/layui/css/layui.css">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<div class="layui-layout layui-layout-admin">
+  <div class="layui-header">
+    <div class="layui-logo"><a class="logo" href="/<?php echo htmlentities($path); ?>"><?php echo htmlentities($sys['cmsname']); ?></a></div>
+    <!-- 头部区域（可配合layui 已有的水平导航） -->
+    <ul class="layui-nav layui-layout-left header-nav">
+      <!-- 移动端显示 -->
+      <li class="fl layui-hide-sm">
+        <div class="topmenu">
+        <i class="layui-icon layui-icon-spread-left"></i>
+        <span>显示菜单</span>
+        </div>
+      </li>
+      <li class="fl layui-hide-xs"><a href="/<?php echo htmlentities($path); ?>/clear" id="clear" target="_blank"><i class="layui-icon layui-icon-refresh-3"></i>清除缓存</a></li>
+      <li class="fl layui-hide-xs"><a href="/" target="_blank"><i class="layui-icon layui-icon-website"></i>网站首页</a></li>
+      <?php foreach($navlist as $key => $item): ?>
+      <li class="fl layui-hide-xs"><a href="/<?php echo htmlentities($path); ?>/<?php echo htmlentities($item['url']); ?>"><i class="<?php echo htmlentities($item['icon']); ?>"></i><?php echo htmlentities($item['title']); ?></a></li>
+      <?php endforeach; ?>
+      <li class="fl">
+        <button class="layui-btn layui-btn-radius layui-btn-sm layui-btn-normal" href="javascript:void(0)" onclick="history.back();">
+          <i class="layui-icon layui-icon-return"></i>
+          &nbsp;返回&nbsp;
+        </button>
+      </li>
+    </ul>
+    <!-- 右侧内容 -->
+    <ul class="layui-nav layui-layout-right header-nav">
+      <li class="fl " lay-unselect>
+        <a href="javascript:;" id="sitemap" dataurl="/<?php echo htmlentities($path); ?>/sitemap">
+          <i class="layui-icon layui-icon-link"></i>
+          生成网站地图
+        </a>
+      </li>
+      <li class="layui-nav-item">
+        <a href="javascript:;"><i class="layui-icon layui-icon-username"></i><?php echo session('admin.name'); ?></a>
+        <dl class="layui-nav-child">
+          <dd><a href="javascript:;" id="exit" dataurl="/<?php echo htmlentities($path); ?>/exit" class="tc">退出管理</a></dd>
+        </dl>
+      </li>
+    </ul>
+  </div>
+  <div class="layui-side left-nav">
+    <div class="layui-side-scroll">
+      <!-- 左侧导航区域（可配合layui已有的垂直导航） -->
+      <ul class="layui-nav layui-nav-tree">
+    <?php foreach($authnav as $key => $item): if($item['menu'] != 0): ?>
+    <li class="layui-nav-item">
+      <a class="" href="javascript:;"><i class="layui-icon <?php echo htmlentities($item['icon']); ?>"></i><cite><?php echo htmlentities($item['title']); ?></cite></a>
+      <?php if(!(empty($item['son']) || (($item['son'] instanceof \think\Collection || $item['son'] instanceof \think\Paginator ) && $item['son']->isEmpty()))): foreach($item['son'] as $k => $v): if($v['menu'] != 0): ?>
+    <dl class="layui-nav-child"><dd><a href="/<?php echo htmlentities($path); ?>/<?php echo htmlentities($v['linkurl']); ?>"><?php echo htmlentities($v['title']); ?></a></dd></dl>
+      <?php endif; ?>
+      <?php endforeach; ?>
+      <?php endif; ?>
+  </li>
+    <?php endif; ?>
+    <?php endforeach; ?>
+      </ul>
+    </div>
+  </div>
+  <div class="layui-body">
+    <!-- 内容主体区域 -->
+    <div class="layui-card">
+      <div class="layui-card-header">常用功能</div>
+      <div class="layui-card-body">
+        <div class="layadmin-carousel layadmin-shortcut">
+          <div carousel-item>
+            <ul class="layui-row layui-col-space10 layadmin-shortcut">
+              <?php foreach($navlist as $key => $item): ?>
+              <li class="layui-col-xs4 layui-col-md1">
+                <a href="/<?php echo htmlentities($path); ?>/<?php echo htmlentities($item['url']); ?>">
+                  <i class="<?php echo htmlentities($item['icon']); ?>"></i>
+                  <cite><?php echo htmlentities($item['title']); ?></cite>
+                </a>
+              </li>
+              <?php endforeach; ?>
+              <!-- 留言 -->
+              <li class="layui-col-xs4 layui-col-md1">
+                <a href="/<?php echo htmlentities($path); ?>/message">
+                  <i class="layui-icon layui-icon-dialogue"><?php if($numwzly > 0): ?>
+                    <span class="layui-badge"><?php echo htmlentities($numwzly); ?></span>
+                    <?php endif; ?></i>
+                  <cite>网站留言</cite>
+                </a>
+              </li>
+              <div class="clear"></div>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="clear"></div>
+    </div>
+    <!-- 内容主体区域 -->
+  </div>
+</div>
+<script src="/static/js/jquery.min.js"></script>
+<script src="/static/js/all.js"></script>
+<script src="/static/layui/layui.js" ></script>
+</body>
+</html>

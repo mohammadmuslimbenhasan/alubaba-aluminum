@@ -1,0 +1,47 @@
+<div class="ct2-sd">
+  {if $topid != 2}
+  <div class="panel-sd">
+    {foreach $nav as $key => $item}
+    {if $item.id == $topid}
+    <div class="tit"><span>{$item.title}</span></div>
+    <ul class="lanmu">
+      {if count($item.son) > 0}
+      {foreach $item.son as $k => $v}
+      <li class="{if $v.id == $arctype.id}active open{/if}"><a href="/arctype/{$v.id}.html">{$v.title}</a> </li>
+      {/foreach}
+      {/if}
+    </ul>
+    {/if}
+    {/foreach}
+  </div>
+  {else/}
+  {foreach $nav as $key => $item}
+  {if $item.id == $topid}
+  {foreach $item.son as $k => $v}
+  <div class="panel-sd">
+    <div class="tit"><span>{$v.title}</span></div>
+    <ul class="lanmu">
+      {if count($v.son) > 0}
+      {foreach $v.son as $x => $y}
+      <li class="{if $y.id == $arctype.id}active open{/if}"><a href="/arctype/{$y.id}.html">{$y.title}</a> </li>
+      {/foreach}
+      {/if}
+    </ul>
+  </div>
+  {/foreach}
+  {/if}
+  {/foreach}
+  {/if}
+  <div class="panel-sd">
+    <div class="tit"><i>联系我们 Contact us</i></div>
+    <div class="contact-sd">
+      <div class="tel">全国咨询热线<strong>{$syscon.tell}</strong></div>
+      <div class="cont">
+        <p><b>{$syscon.gsmc}</b></p>
+        <p>联系电话：{$syscon.tell}</p>
+        <p>联系座机：{$syscon.zj}</p>
+        <p>公司地址：{$syscon.address}</p>
+      </div>
+    </div>
+  </div>
+</div>

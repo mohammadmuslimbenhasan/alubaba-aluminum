@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0;"
+        name="viewport" />
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=0;" />
+<meta content="yes" name="apple-mobile-web-app-capable" />
+<meta content="black" name="apple-mobile-web-app-status-bar-style" />
+<meta content="telephone=no" name="format-detection" />
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>{$data.title}_{$syscon.webname}</title>
+<meta name="keywords" content="{$data.title},{$syscon.keywords}" />
+<meta name="description" content="{$syscon.description}" />
+<script type="text/javascript" src="/m/skin/js/jquery1.js"></script>
+<script type="text/javascript" src="/m/skin/js/jquery.js"></script>
+<link href="/m/skin/css/fontsstyle.css" rel="stylesheet" />
+<link href="/m/skin/css/reset.css" rel="stylesheet" type="text/css" />
+<link href="/m/skin/css/common.css" rel="stylesheet" />
+<link href="/m/skin/css/prlist.css" rel="stylesheet" />
+</head>
+<body>
+{include file="common/head_m"/}
+{include file="common/topnav_m"/}
+{include file="common/nav_m"/}
+<div class="content">
+  <div class="cont_t">
+    <h1 id="currentTitle"> {$data.title}</h1>
+    <p> 发表时间：{$data.create_time|date="Y-m-d"}</p>
+  </div>
+  <div class="cont_c" id="adminbuy_cn">
+    {$type.topcon|raw}
+    {$data.body|raw}
+    {$type.bottomcon|raw}
+  </div>
+  <div class="ProductTitle"> <span class="fl">相关资讯</span><span class="fr"><a href="tel:{$syscon.tell}">{$syscon.tell}</a></span></div>
+  <ul class="newsList">
+    {foreach $statenews as $item}
+    <li><a href='/article/{$item.id}.html' target='_blank' title='{$item.title}'>{$item.title}</a></li>
+    {/foreach}
+  </ul>
+  <div class="j-slide-np">
+    <div class="ProductTitle"> <span class="fl">推荐产品</span><span class="fr"><a href="tel:{$syscon.tell}">{$syscon.tell}</a></span></div>
+    <div class="SimilarBox m-con"> <a class="btnLeft fl prev" href="javascript:;"><i class="icon-arrow-left"></i></a>
+      <div class="m-nowr">
+        <ul class="clearfix fl m-box">
+          {foreach $statep as $item}
+          <li>
+            <a href='/article/{$item.id}.html'><img src="{$item.litpic}" alt='{$item.title}' /><h5>{$item.title}</h5></a>
+          </li>
+          {/foreach}
+        </ul>
+      </div>
+      <a class="btnRight fr next" href="javascript:;"><i class="icon-arrow-right"></i> </a>
+      <div class="clear"> </div>
+    </div>
+  </div>
+  <!-- cb_搜索 -->
+</div>
+{include file="common/footer_m"/}
+</body>
+<script type="text/javascript" src="/m/skin/js/sdw_mobile.js"></script>
+<script type="text/javascript" src="/m/skin/js/tools.js"></script>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>ueditor</title>
+  <meta name="renderer" content="webkit">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="/static/layui/css/layui.css">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<!-- 添加 -->
+<div class="layui-form-item layui-form-text body">
+  <label class="layui-form-label">文章内容</label>
+  <div class="layui-input-block" >
+    <textarea name="body" id="body" placeholder="请输入内容" class="layui-textarea mh1000"></textarea>
+  </div>
+</div>
+
+<!-- 修改 -->
+<div class="layui-form-item layui-form-text body">
+  <label class="layui-form-label">文章内容</label>
+  <div class="layui-input-block">
+    <textarea name="body" id="body" placeholder="请输入内容" class="layui-textarea mh1000">{$data.body}</textarea>
+  </div>
+</div>
+
+<!-- 配置文件 -->
+<script type="text/javascript" src="/static/ueditor/ueditor.config.js"></script>
+<!-- 编辑器源码文件 -->
+<script type="text/javascript" src="/static/ueditor/ueditor.all.js"></script>
+<script type="text/javascript" charset="utf-8" src="/static/ueditor/135editor.js"></script>
+<script>
+//实例化编辑器
+var ue = UE.getEditor('body',{autoFloatEnabled:false});
+// 滚动事件
+$(window).scroll(function(){
+  var onbody = window.scrollY;
+  var container = $("#body").offset().top;
+  console.log(onbody)
+  console.log(container)
+  var width = $("#body").outerWidth(true);
+  if (onbody >= container - 50) {
+    $('.layui-header ul').css('display', 'none')
+    $('.layui-header').css('z-index', '0')
+    // 需要修改body和宽度
+    $('.body .edui-editor-toolbarbox').css('position','fixed')
+    $('.body .edui-editor-toolbarbox').css('z-index','100000')
+    $('.body .edui-editor-toolbarbox').css('top','0')
+    $('.body .edui-editor-toolbarbox').css('width', width)
+    $('.body .edui-editor-iframeholder').css('padding-top', 0)
+  }else{
+    $('.layui-header ul').css('display', 'block')
+    $('.layui-header').css('z-index', '1000')
+    // 需要修改body
+    $('.body .edui-editor-toolbarbox').css('position','')
+    $('.body .edui-editor-toolbarbox').css('top','')
+    $('.body .edui-editor-iframeholder').css('padding-top', '0')
+  }
+});
+</script>
+
+</body>
+</html>

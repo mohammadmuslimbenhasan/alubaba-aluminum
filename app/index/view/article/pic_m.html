@@ -1,0 +1,60 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0" />
+<title>{$data.title}_{$syscon.webname}</title>
+<meta name="keywords" content="{$data.title},{$syscon.keywords}" />
+<meta name="description" content="{$syscon.description}" />
+<link rel="stylesheet" type="text/css" href="/m/skin/css/subpage.css">
+<script src="/m/skin/js/jquery.js"></script>
+<script src="/m/skin/js/nav.js"></script>
+<style>
+.head {
+  background: #8fc41e
+}
+.foot {
+  background: #8fc41e
+}
+.nav {
+  background: #8fc41e
+}
+.nav_color {
+  background: #8fc41e
+}
+</style>
+<script src="/m/skin/js/respond.js"></script>
+<script src="/m/skin/js/sdcms.js"></script>
+<script src="/m/skin/js/jquery.validator.js"></script>
+<link rel="stylesheet" type="text/css" href="/m/skin/css/master.css">
+<link rel="stylesheet" type="text/css" href="/m/skin/css/swiper.css">
+<script src="/m/skin/js/swipe.js"></script>
+<script src="/m/skin/js/lihe.js"></script>
+</head>
+<body>
+<!--导航开始--> 
+{include file="common/nav_m"/}
+<!--导航结束--> 
+<!--内容开始-->
+<div class="allpage">
+  <div class="black-fixed iconfont">&#xe60f;</div>
+  <!--页头开始-->
+  {include file="common/left_m"/}
+  <!--页头结束--> 
+  <!--文章内容开始-->
+  <div class="content">
+    <div class="about">
+      <h1>{$data.title}</h1>
+      <span class="picContent">
+        {$type.topcon|raw}
+        {$data.body|raw}
+        {$type.bottomcon|raw}
+        <br>{$syscon.listcon|raw}
+      </span>
+      <a href="/arctype/{$type.id}" title="返回列表" class="back">返回列表</a></div>
+  </div>
+  {include file="common/footer_m"/}
+</div>
+<!--内容结束-->
+</body>
+</html>

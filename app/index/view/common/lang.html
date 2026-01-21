@@ -1,0 +1,105 @@
+<div class="yuyan">
+
+  <div class="lang-selector" id="langSelector" aria-label="Language selector">
+    <button class="lang-trigger" id="langTrigger" aria-haspopup="true" aria-expanded="false">
+      <span class="flag-chip" id="triggerFlag" aria-label="Current language flag"><span class="flag-emoji"
+          aria-label="UK flag" style="font-size:16px;"> <img src="{$syscon.basehost}/lang/images/en.svg"></span></span>
+      <span class="code" id="triggerCode">EN</span>
+    </button>
+
+    <!-- 下拉菜单 -->
+    <div class="lang-menu" id="langMenu" role="menu" aria-label="Language list">
+
+      <ul class="lang-list" id="langList">
+        <!-- English (UK flag emoji) -->
+        <li class="lang-item" data-code="en" data-name="English" role="menuitem">
+          <a href="javascript:translate.changeLanguage('english');">
+            <span class="flag-svg" aria-label="Arabic flag">
+              <img src="{$syscon.basehost}/lang/images/en.svg">
+            </span>
+            <span class="name">English</span>
+          </a>
+        </li>
+
+        <!-- Arabic -->
+        <li class="lang-item" data-code="ar" data-name="Arabic" role="menuitem">
+          <a href="javascript:translate.changeLanguage('arabic');">
+            <span class="flag-svg" aria-label="Arabic flag">
+              <img src="{$syscon.basehost}/lang/images/ar.svg">
+            </span>
+            <span class="name">Arabic</span>
+          </a>
+        </li>
+
+        <!-- Dutch -->
+        <li class="lang-item" data-code="nl" data-name="Dutch" role="menuitem">
+          <a href="javascript:translate.changeLanguage('dutch');">
+            <span class="flag-svg" aria-label="Dutch flag">
+              <img src="{$syscon.basehost}/lang/images/nl.svg">
+            </span>
+            <span class="name">Dutch</span></a>
+        </li>
+
+        <!-- French -->
+        <li class="lang-item" data-code="fr" data-name="French" role="menuitem">
+          <a href="javascript:translate.changeLanguage('french');">
+            <span class="flag-svg" aria-label="French flag">
+              <img src="{$syscon.basehost}/lang/images/fr.svg">
+            </span>
+            <span class="name">French</span></a>
+        </li>
+
+        <!-- German -->
+        <li class="lang-item" data-code="de" data-name="German" role="menuitem">
+          <a href="javascript:translate.changeLanguage('deutsch');">
+            <span class="flag-svg" aria-label="German flag">
+              <img src="{$syscon.basehost}/lang/images/de.svg">
+            </span>
+            <span class="name">German</span></a>
+        </li>
+
+        <!-- Greek -->
+        <li class="lang-item" data-code="el" data-name="Greek" role="menuitem">
+          <a href="javascript:translate.changeLanguage('greek');">
+            <span class="flag-svg" aria-label="Greek flag">
+              <img src="{$syscon.basehost}/lang/images/el.svg">
+            </span>
+            <span class="name">Greek</span></a>
+        </li>
+
+        <!-- Hebrew -->
+        <li class="lang-item" data-code="he" data-name="Hebrew" role="menuitem">
+          <a href="javascript:translate.changeLanguage('hebrew');">
+            <span class="flag-svg" aria-label="Hebrew flag">
+              <img src="{$syscon.basehost}/lang/images/iw.svg">
+            </span>
+            <span class="name">Hebrew</span></a>
+        </li>
+
+        <li class="lang-item" data-code="hi" data-name="Hindi" role="menuitem">
+          <a href="javascript:translate.changeLanguage('hindi');">
+            <span class="flag-svg" aria-label="Hebrew flag">
+              <img src="{$syscon.basehost}/lang/images/hi.svg">
+            </span>
+            <span class="name">Hindi</span></a>
+        </li>
+
+        <li class="lang-item" data-code="it" data-name="Italian" role="menuitem">
+          <a href="javascript:translate.changeLanguage('italian');">
+            <span class="flag-svg" aria-label="Hebrew flag">
+              <img src="{$syscon.basehost}/lang/images/it.svg">
+            </span>
+            <span class="name">Italian</span></a>
+        </li>
+
+        <li class="lang-item" data-code="ja" data-name="Japanese" role="menuitem">
+          <a href="javascript:translate.changeLanguage('japanese');">
+            <span class="flag-svg" aria-label="Hebrew flag">
+              <img src="{$syscon.basehost}/lang/images/ja.svg">
+            </span>
+            <span class="name">Japanese</span></a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>

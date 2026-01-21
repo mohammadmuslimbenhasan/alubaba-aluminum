@@ -1,0 +1,306 @@
+<script src="/static/js/jquery.min.js"></script>
+<script src="/static/js/all.js"></script>
+<script src="/static/layui/layui.js"></script>
+<script>
+$(document).ready(function(){
+  //获取当前链接并指向指定导航菜单
+  // $(".layui-nav a").each(function(){
+  $(".layui-nav a").each(function(){
+    $this = $(this);
+    // console.log(1);
+    // console.log($this[0].href);
+    // console.log(2);
+    // console.log(String(window.location.origin+window.location.pathname).replace(".html", ""));
+    if($this[0].href==String(window.location.origin+window.location.pathname).replace(".html", "") || $this[0].href.replace("/index", "")==String(window.location.origin+window.location.pathname).replace(".html", "")){
+        $(this).parent().parent().parent().addClass("layui-nav-itemed");
+        // $(this).parent().css("border-left","3px solid #009688");
+        // $(this).parent().css("background-color","#009688");
+        $(this).parent().addClass("layui-this");
+    }
+  });
+  // 显示/隐藏菜单
+  $(".topmenu").click(function(){
+    var m = $(".topmenu span").text();
+    if (m == "隐藏菜单") {
+        $(this).children('span').text('显示菜单');
+        $(this).children('i').addClass("layui-icon-spread-left");
+        $(this).children('i').removeClass("layui-icon-shrink-right");
+        $(".layui-side").css('display','none');
+    }
+    if (m == "显示菜单") {
+        $(this).children('span').text('隐藏菜单');
+        $(this).children('i').addClass("layui-icon-shrink-right");
+        $(this).children('i').removeClass("layui-icon-spread-left");
+        $(".layui-side").css('display','block');
+    }
+  })
+});
+</script>
+<script>
+//需要在提交按钮添加class-del
+// AJAX
+$(function(){
+  $('.del').click(function(){
+    // 获取请求地址
+      var url = $(this).attr('href');
+    layer.confirm('确定删除吗？',{
+      title:'删除操作',
+      icon:3,
+    },function(index){
+      layer.close(index);
+      $.ajax({
+        url:url,
+        type:'DELETE',
+        dataType:'json',
+        success:function(data){
+          console.log(data);
+          if(data.code == 1){
+            layer.msg(data.msg,{
+              icon:6,
+              time:600
+            },function(){
+              // window.location.reload();
+              // 删除后刷新页面
+              window.location.reload();
+            });
+          }else{
+            layer.open({
+              title:'操作失败',
+              content:data.msg,
+              icon:5,
+              anim:6
+            });
+          }
+        }
+      });
+    });
+    return false;
+  });
+});
+$(function(){
+  $('#exit').click(function(){
+    $.ajax({
+      url:"/{$path}/exit",
+      type:'GET',
+      dataType:'json',
+      success:function(data){
+        // console.log(data);
+        if(data.code == 1){
+          layer.msg(data.msg,{
+            icon:6,
+            time:600
+          },function(){
+            window.location.reload();
+          });
+        }else{
+          layer.open({
+            title:'操作失败',
+            content:data.msg,
+            icon:5,
+            anim:6
+          });
+        }
+      }
+    });
+    return false;
+  });
+});
+$(function(){
+  $('#sitemap').click(function(){
+    $.ajax({
+      url:"/{$path}/sitemap",
+      type:'POST',
+      dataType:'json',
+      success:function(data){
+        // console.log(data);
+        if(data.code == 1){
+          layer.msg(data.msg,{
+            icon:6,
+            time:2000
+          },function(){
+            // window.location.reload();
+          });
+        }else{
+          layer.open({
+            title:'操作失败',
+            content:data.msg,
+            icon:5,
+            anim:6
+          });
+        }
+      }
+    });
+    return false;
+  });
+});
+</script>
+<!-- index页面通用调用 -->
+<script>
+// 全选功能
+layui.use(['form','jquery'], function () {
+  var form = layui.form;
+  var $ = layui.jquery;
+  //点击全选, 勾选
+  form.on('checkbox(layTableAllChoose)', function (data) {
+    var child = $("tbody .checkbox");
+    child.each(function (index, item) {
+        item.checked = data.elem.checked;
+    });
+    form.render('checkbox');
+  });
+});
+// 批量删除
+$(function(){
+  $('#deleteall').click(function(){
+    $.ajax({
+      url:"/{$path}/pub/deleteall",
+      type:'POST',
+      data:$('form').serialize(),
+      dataType:'json',
+      success:function(data){
+        // console.log(data);
+        if(data.code == 1){
+          layer.msg(data.msg,{
+            icon:6,
+            time:600
+          },function(){
+            // 完成后刷新页面
+            window.location.reload();
+          });
+        }else{
+          layer.open({
+            title:'操作失败',
+            content:data.msg,
+            icon:5,
+            anim:6
+          });
+        }
+      }
+    });
+    return false;
+  });
+});
+// AJAX修改排序
+$(function(){
+  $('input[name=sort]').change(function(){
+    // 获取请求地址
+    var url = $(this).attr('dataurl');
+    var id = $(this).attr('dataid');
+    var sort = $(this).val();
+    $.ajax({
+      url:url,
+      type:'POST',
+      data:{id:id,sort:sort},
+      dataType:'json',
+      success:function(data){
+        // console.log(data);
+        if(data.code == 1){
+          layer.msg(data.msg,{
+            icon:6,
+            time:600
+          },function(){
+            window.location.reload();
+          });
+        }else if(data.code == 0){
+          layer.open({
+            title:'操作失败',
+            content:data.msg,
+            icon:5,
+            anim:6
+          });
+        }
+        else{
+          layer.open({
+            title:'提交失败',
+            content:'请修改内容后提交',
+            icon:5,
+            anim:6
+          });
+        }
+      }
+    });
+    return false;
+  });
+});
+//ajax+layui修改状态
+layui.use(['form'], function () { // 自动化加载
+  var form = layui.form;
+  form.on('switch(status)', function(data){
+    var _this = $(this);
+    var x = data.elem.checked;//判断开关状态
+    if(x == false){
+      var status = 0;
+    }else{
+      var status = 1;
+    }
+    var id = $(this).attr('dataid');
+    var url = $(this).attr('dataurl');
+    $.ajax({
+      url:url,
+      type:'POST',
+      data:{id:id,status:status},
+      dataType:'json',
+      success:function(data){
+        // console.log(data);
+        if(data.code == 1){
+          layer.msg(data.msg,{
+            icon:6,
+            time:500
+          },function(){
+            // window.location.reload();
+          });
+        }else{
+          layer.open({
+            title:'操作失败',
+            content:data.msg,
+            icon:5,
+            anim:6
+          });
+        }
+      }
+    });
+    return false;
+  });
+});
+</script>
+<script>
+// 清除缓存
+$(function(){
+  $('#clear').click(function(){
+    // 获取请求地址
+      var url = $(this).attr('href');
+    layer.confirm('确定删除吗？',{
+      title:'删除操作',
+      icon:3,
+    },function(index){
+      layer.close(index);
+      $.ajax({
+        url:url,
+        type:'GET',
+        dataType:'json',
+        success:function(data){
+          // console.log(data);
+          if(data.code == 1){
+            layer.msg(data.msg,{
+              icon:6,
+              time:600
+            },function(){
+              // window.location.reload();
+              // 删除后刷新页面
+              window.location.reload();
+            });
+          }else{
+            layer.open({
+              title:'操作失败',
+              content:data.msg,
+              icon:5,
+              anim:6
+            });
+          }
+        }
+      });
+    });
+    return false;
+  });
+});
+</script>

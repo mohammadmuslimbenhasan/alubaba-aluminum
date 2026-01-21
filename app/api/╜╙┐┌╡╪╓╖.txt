@@ -1,0 +1,4 @@
+小程序登录：
+/api/login
+手机号密码登录：
+/api/login/mnplogin

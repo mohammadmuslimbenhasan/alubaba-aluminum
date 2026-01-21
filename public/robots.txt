@@ -1,0 +1,3 @@
+User-agent:*
+Disallow:
+Sitemap:http://china.alubaba-aluminum.com/sitemap.xml

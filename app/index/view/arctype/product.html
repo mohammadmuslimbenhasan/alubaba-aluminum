@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en-US">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{$type.title}_{$syscon.webname}</title>
+  <meta name="keywords" content="{$type.title},{$type.keywords},{$syscon.keywords}" />
+  <meta name="description" content="{$syscon.description}" />
+  <link rel='stylesheet' href='{$syscon.basehost}/wp-content/themes/astra/assets/css/minified/main.min.css'>
+  <link rel='stylesheet' href='{$syscon.basehost}/wp-content/themes/astra/assets/css/minified/style.css'>
+  <link rel='stylesheet' href='{$syscon.basehost}/wp-content/themes/astra/assets/css/minified/style-inline.css'>
+  <link rel='stylesheet' href='{$syscon.basehost}/wp-content/plugins/elementor/assets/css/frontend.min.css'>
+  <link rel='stylesheet' href='{$syscon.basehost}/wp-content/themes/astra/assets/css/minified/frontend-inline-pic.css'>
+  <link rel='stylesheet' href='{$syscon.basehost}/wp-content/plugins/elementor/assets/css/widget-accordion.min.css'>
+  <link rel='stylesheet' href='{$syscon.basehost}/wp-content/plugins/elementor/assets/lib/font-awesome/css/fontawesome.min.css'>
+  <link rel='stylesheet' href='{$syscon.basehost}/wp-content/plugins/elementor/assets/lib/font-awesome/css/solid.min.css'>
+  <link rel='stylesheet' href='{$syscon.basehost}/lang/lang.css'>
+  <script>
+    (function () {
+      // 假设当前语言变量保存在全局的 langCode 变量中，或通过 lang 属性读取
+      function getCurrentPageLanguage() {
+        // 优先从 html lang 属性读取
+        const code = document.documentElement.lang || document.documentElement.getAttribute('lang');
+        return code || 'en';
+      }
+      // 将 API 暴露到全局，方便外部调用
+      window.getCurrentPageLanguage = getCurrentPageLanguage;
+    })();
+  </script>
+</head>
+
+<body
+  class="wp-singular page-template-default page page-id-11 wp-custom-logo wp-embed-responsive wp-theme-astra ehf-template-astra ehf-stylesheet-astra ast-header-break-point ast-page-builder-template ast-no-sidebar astra-4.11.13 ast-single-post ast-replace-site-logo-transparent ast-inherit-site-logo-transparent ast-theme-transparent-header ast-hfb-header elementor-default elementor-kit-4 elementor-page elementor-page-11">
+  <div class="hfeed site" id="page">
+    {include file="common/head"/}
+    <div id="content" class="site-content">
+      <div class="ast-container">
+        <div id="primary" class="content-area primary">
+          <main id="main" class="site-main">
+            <article class="post-11 page type-page status-publish ast-article-single" id="post-11"
+              itemscope="itemscope">
+              <header class="entry-header ast-no-title ast-header-without-markup">
+              </header> <!-- .entry-header -->
+              <div class="entry-content clear" itemprop="text">
+                <div data-elementor-type="wp-page" data-elementor-id="11" class="elementor elementor-11">
+                  <div class="elementor-element elementor-element-122e55f e-flex e-con-boxed e-con e-parent"
+                    data-id="122e55f" data-element_type="container"
+                    data-settings="{&quot;background_background&quot;:&quot;classic&quot;}" style="background-image: url({$pic.banner});">
+                    <div class="e-con-inner">
+                      <div class="elementor-element elementor-element-d4f38d4 e-con-full e-flex e-con e-child"
+                        data-id="d4f38d4" data-element_type="container">
+                        <div
+                          class="elementor-element elementor-element-63d7f54 elementor-widget elementor-widget-heading"
+                          data-id="63d7f54" data-element_type="widget" data-widget_type="heading.default">
+                          <div class="elementor-widget-container">
+                            <h1 class="elementor-heading-title elementor-size-default">{$arctype.title}</h1>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="elementor-element elementor-element-5042c3a e-flex e-con-boxed e-con e-parent"
+                    data-id="5042c3a" data-element_type="container"
+                    data-settings="{&quot;background_background&quot;:&quot;classic&quot;}">
+                    <div class="e-con-inner">
+                      <div class="elementor-element elementor-element-eeba45c e-con-full e-flex e-con e-child"
+                        data-id="eeba45c" data-element_type="container">
+                        <div class="elementor-element elementor-element-76f51b9 e-con-full e-flex e-con e-child"
+                          data-id="76f51b9" data-element_type="container">
+                          <div class="elementor-element elementor-element-152a051 e-con-full e-flex e-con e-child"
+                            data-id="152a051" data-element_type="container">
+                            <div
+                              class="elementor-element elementor-element-627be20 elementor-widget elementor-widget-heading"
+                              data-id="627be20" data-element_type="widget" data-widget_type="heading.default">
+                              <div class="elementor-widget-container">
+                                <h3 class="elementor-heading-title elementor-size-default">
+                                  {$arctype.nickname}</h3>
+                              </div>
+                            </div>
+                            <div
+                              class="elementor-element elementor-element-37f5908 elementor-widget elementor-widget-heading"
+                              data-id="37f5908" data-element_type="widget" data-widget_type="heading.default">
+                              <div class="elementor-widget-container">
+                                <h2 class="elementor-heading-title elementor-size-default">
+                                  {$arctype.desc}</h2>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div style="display:flex;justify-content:center;align-items:center;padding-top:20px;">
+                            {foreach $nav as $key => $item}
+                            {if $topid == $item.id}
+                            {foreach $item.son as $k => $v}
+                            <a href="{$syscon.basehost}/{$v.url}.html" style="color:#333;padding:0 10px;line-height:40px;font-size:18px;font-weight:600;" onmouseover="this.style.color='#ffc03d'" onmouseout="this.style.color='#333'">{$v.title}</a>
+                            {/foreach}
+                            {/if}
+                            {/foreach}
+                        </div>
+                        <!-- 行开始 -->
+                        <div class="elementor-element elementor-element-c605f92 e-con-full e-flex e-con e-child"
+                          data-id="c605f92" data-element_type="container">
+                          {foreach $data as $key => $item}
+                          {if $key < 3} <div
+                            class="elementor-element elementor-element-8d1658f e-con-full e-flex e-con e-child"
+                            data-id="8d1658f" data-element_type="container">
+                            <div
+                              class="elementor-element elementor-element-09c03a8 elementor-position-top elementor-widget elementor-widget-image-box"
+                              data-id="09c03a8" data-element_type="widget" data-widget_type="image-box.default">
+                              <div class="elementor-widget-container">
+                                <a href="{$syscon.basehost}/{$item->arctype['url']}/{$item.id}.html">
+                                  <div class="elementor-image-box-wrapper">
+                                    <figure class="elementor-image-box-img"><img fetchpriority="high" decoding="async"
+                                        width="380" height="250"
+                                        src="{$syscon.basehost}{if $item.litpic != null}{$item.litpic}{else/}{$pic.litpic}{/if}"
+                                        class="attachment-full size-full wp-image-88" alt="{$item.title}"
+                                        sizes="(max-width: 380px) 100vw, 380px">
+                                    </figure>
+                                    <div class="elementor-image-box-content">
+                                      <h3 class="elementor-image-box-title">{$item.title}</h3>
+                                      <p class="elementor-image-box-description"
+                                        style="color: #333;white-space: pre-line;">
+                                        {$item.desc|mb_substr=0,50,'utf-8'}...</p>
+                                    </div>
+                                  </div>
+                                </a>
+                              </div>
+                            </div>
+                            <div
+                              class="elementor-element elementor-element-3484156 elementor-align-left elementor-icon-list--layout-traditional elementor-list-item-link-full_width elementor-widget elementor-widget-icon-list"
+                              data-id="3484156" data-element_type="widget" data-widget_type="icon-list.default">
+                              <div class="elementor-widget-container">
+                                <ul class="elementor-icon-list-items">
+                                  <li class="elementor-icon-list-item">
+                                    <a href="{$syscon.basehost}/{$item->arctype['url']}/{$item.id}.html">
+                                      <span class="elementor-icon-list-icon">
+                                        <i aria-hidden="true" class="fas fa-long-arrow-alt-right"></i>
+                                      </span>
+                                      <span class="elementor-icon-list-text">Read
+                                        More</span>
+                                    </a>
+                                  </li>
+                                  <li>{$item.keywords}</li>
+                                </ul>
+                              </div>
+                            </div>
+                        </div>
+                        {/if}
+                        {/foreach}
+                      </div>
+                      <!-- 行结束 -->
+                      <!-- 行开始 -->
+                      <div class="elementor-element elementor-element-c605f92 e-con-full e-flex e-con e-child"
+                        data-id="c605f92" data-element_type="container">
+                        {foreach $data as $key => $item}
+                        {if $key > 2 && $key < 6} <div
+                          class="elementor-element elementor-element-8d1658f e-con-full e-flex e-con e-child"
+                          data-id="8d1658f" data-element_type="container">
+                          <div
+                            class="elementor-element elementor-element-09c03a8 elementor-position-top elementor-widget elementor-widget-image-box"
+                            data-id="09c03a8" data-element_type="widget" data-widget_type="image-box.default">
+                            <div class="elementor-widget-container">
+                              <a href="{$syscon.basehost}/{$item->arctype['url']}/{$item.id}.html">
+                                <div class="elementor-image-box-wrapper">
+                                  <figure class="elementor-image-box-img"><img fetchpriority="high" decoding="async"
+                                      width="380" height="250"
+                                      src="{$syscon.basehost}{if $item.litpic != null}{$item.litpic}{else/}{$pic.litpic}{/if}"
+                                      class="attachment-full size-full wp-image-88" alt="{$item.title}"
+                                      sizes="(max-width: 380px) 100vw, 380px">
+                                  </figure>
+                                  <div class="elementor-image-box-content">
+                                    <h3 class="elementor-image-box-title">{$item.title}</h3>
+                                    <p class="elementor-image-box-description"
+                                      style="color: #333;white-space: pre-line;">
+                                      {$item.desc|mb_substr=0,50,'utf-8'}...</p>
+                                  </div>
+                                </div>
+                              </a>
+                            </div>
+                          </div>
+                          <div
+                            class="elementor-element elementor-element-3484156 elementor-align-left elementor-icon-list--layout-traditional elementor-list-item-link-full_width elementor-widget elementor-widget-icon-list"
+                            data-id="3484156" data-element_type="widget" data-widget_type="icon-list.default">
+                            <div class="elementor-widget-container">
+                              <ul class="elementor-icon-list-items">
+                                <li class="elementor-icon-list-item">
+                                  <a href="{$syscon.basehost}/{$item->arctype['url']}/{$item.id}.html">
+                                    <span class="elementor-icon-list-icon">
+                                      <i aria-hidden="true" class="fas fa-long-arrow-alt-right"></i>
+                                    </span>
+                                    <span class="elementor-icon-list-text">Read
+                                      More</span>
+                                  </a>
+                                </li>
+                              </ul>
+                            </div>
+                          </div>
+                      </div>
+                      {/if}
+                      {/foreach}
+                    </div>
+                    <!-- 行结束 -->
+                    <!-- 行开始 -->
+                    <div class="elementor-element elementor-element-c605f92 e-con-full e-flex e-con e-child"
+                      data-id="c605f92" data-element_type="container">
+                      {foreach $data as $key => $item}
+                      {if $key > 5 && $key < 9} <div
+                        class="elementor-element elementor-element-8d1658f e-con-full e-flex e-con e-child"
+                        data-id="8d1658f" data-element_type="container">
+                        <div
+                          class="elementor-element elementor-element-09c03a8 elementor-position-top elementor-widget elementor-widget-image-box"
+                          data-id="09c03a8" data-element_type="widget" data-widget_type="image-box.default">
+                          <div class="elementor-widget-container">
+                            <a href="{$syscon.basehost}/{$item->arctype['url']}/{$item.id}.html"></a>
+                            <div class="elementor-image-box-wrapper">
+
+                              <figure class="elementor-image-box-img"><img fetchpriority="high" decoding="async"
+                                  width="380" height="250"
+                                  src="{$syscon.basehost}{if $item.litpic != null}{$item.litpic}{else/}{$pic.litpic}{/if}"
+                                  class="attachment-full size-full wp-image-88" alt="{$item.title}"
+                                  sizes="(max-width: 380px) 100vw, 380px">
+                              </figure>
+
+                              <div class="elementor-image-box-content">
+                                <h3 class="elementor-image-box-title">{$item.title}</h3>
+                                <p class="elementor-image-box-description" style="color: #333;white-space: pre-line;">
+                                  {$item.desc|mb_substr=0,50,'utf-8'}...</p>
+                              </div>
+                            </div>
+                            </a>
+                          </div>
+                        </div>
+                        <div
+                          class="elementor-element elementor-element-3484156 elementor-align-left elementor-icon-list--layout-traditional elementor-list-item-link-full_width elementor-widget elementor-widget-icon-list"
+                          data-id="3484156" data-element_type="widget" data-widget_type="icon-list.default">
+                          <div class="elementor-widget-container">
+                            <ul class="elementor-icon-list-items">
+                              <li class="elementor-icon-list-item">
+                                <a href="{$syscon.basehost}/{$item->arctype['url']}/{$item.id}.html">
+                                  <span class="elementor-icon-list-icon">
+                                    <i aria-hidden="true" class="fas fa-long-arrow-alt-right"></i>
+                                  </span>
+                                  <span class="elementor-icon-list-text">Read
+                                    More</span>
+                                </a>
+                              </li>
+                            </ul>
+                          </div>
+                        </div>
+                    </div>
+                    {/if}
+                    {/foreach}
+                  </div>
+                  <!-- 行结束 -->
+                  {include file="common/page"/}
+                </div>
+              </div>
+        </div>
+      </div>
+    </div><!-- .entry-content .clear -->
+    </article><!-- #post-## -->
+    </main><!-- #main -->
+  </div><!-- #primary -->
+  </div> <!-- ast-container -->
+  </div><!-- #content -->
+  {include file="common/footer"/}
+  </div><!-- #page -->
+</body>
+
+</html>

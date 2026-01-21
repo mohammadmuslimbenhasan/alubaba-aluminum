@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>通用index</title>
+  <meta name="renderer" content="webkit">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="/static/layui/css/layui.css">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<div class="layui-layout layui-layout-admin">
+  {include file="common/head"/}
+  <div class="layui-body">
+    <!-- 内容主体区域 -->
+    <div class="layui-card">
+      <div class="layui-card-header box-header"></div>
+      <div class="layui-card-body">
+        <form  class="layui-form" method="post">
+        
+          <!-- 分页 -->
+          {include file="common/page"/}
+          <!-- 全部删除 -->
+          <div class="deleteall">
+            <input type="hidden" name="db" value="links">
+            <button class="layui-btn layui-btn-danger" id="deleteall" dataurl="/{$path}/pub/deleteall">批量删除</button> 
+          </div>
+          <div class="clear"></div>
+        </form>
+      </div>
+    </div>
+    <!-- 内容主体区域 -->
+  </div>
+</div>
+{include file="common/footer"/}
+</body>
+</html>

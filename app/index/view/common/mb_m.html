@@ -1,0 +1,9 @@
+<div style="clear: both;height:3.5rem;"></div>
+<!--面包屑-->
+<div class="Crumb">
+  您当前位置：
+  <a href='/index.html'>主页</a> >
+  {foreach $posnav as $key => $item}
+  <a href='/arctype/{$item.id}.html'>{$item.title} ></a>
+  {/foreach}
+</div>

@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>文章管理</title>
+  <meta name="renderer" content="webkit">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="/static/layui/css/layui.css">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<div class="layui-layout layui-layout-admin">
+  {include file="common/head"/}
+  <div class="layui-body">
+    <!-- 内容主体区域 -->
+    <div class="layui-card">
+      <div class="layui-card-header box-header">
+        <a class="layui-btn layuiadmin-btn-list" href="/{$path}/arctype">返回栏目</a>
+        <a class="layui-btn layui-btn-normal" href="/{$path}/recpos">推荐位</a>
+        <a class="layui-btn layui-btn-danger" href="/{$path}/article/create?arctype_id={$keys.arctype_id}"><i class="layui-icon layui-icon-addition"></i>添加文章</a>
+        {include file="common/total"/}
+        <form  class="layui-form search-box">
+          <div class="layui-inline">
+            <select name="arctype_id">
+              <option  value="" selected>所有栏目</option>
+              {foreach $datatype as $item}
+              {if $item->getData('type') != 5}
+              <option value="{$item.id}" {if $item.id == $keys.arctype_id}selected{/if}>{if $item.level != 0}|{else /}{/if}<?php echo str_repeat('-',$item['level']*4)?>{$item.title}</option>
+              {/if}
+              {/foreach}
+            </select>
+          </div>
+          <div class="layui-inline">
+            <label class="layui-form-label">选择时间：</label>
+            <div class="layui-input-inline">
+              <input type="text" name="time" class="layui-input" id="time" placeholder="请选择日期" readonly="readonly" value="{$keys.time}">
+            </div>
+          </div>
+          <div class="layui-inline">
+            <input type="text" name="keywords" placeholder="请输入关键词" class="layui-input keywords" value="{$keys.keywords}">
+          </div>
+          <button class="layui-btn" lay-submit="">搜 索</button>
+          <a class="layui-btn" href="/{$path}/article">返回</a>
+        </form>
+      </div>
+      <div class="layui-card-body">
+        <form  class="layui-form" method="post">
+          <table class="layui-table display" id="table_id_example">
+            <colgroup>
+              <col width="50">
+              <col width="100">
+              <col>
+            </colgroup>
+            <thead>
+              <tr>
+                <th><input type="checkbox" name="layTableCheckbox" lay-skin="primary" lay-filter="layTableAllChoose"></th>
+                <th>ID</th>
+                <th>文章标题</th>
+                <th>所属栏目</th>
+                <th>跳转</th>
+                <th>作者</th>
+                <th>点击量</th>
+                <th>缩略图</th>
+                <th>创建时间</th>
+                <th>是否推荐</th>
+                <th class="w100">状态</th>
+                <th>操作</th>
+              </tr> 
+            </thead>
+            {foreach $data as $key=>$item}
+            <tbody>
+              <tr>
+                <td><input type="checkbox" class="checkbox" name="layTableCheckbox[]" value="{$item.id}" lay-skin="primary"></td>
+                <td>{$item.id}</td>
+                <td class="tl"><?php echo mb_substr($item['title'],0,15,'utf-8'); if(mb_strlen($item['title'])>15){echo '...';} ?></td>
+                <td>{$item->arctype['title']}</td>
+                <td>{if $item.linkurl != null}<a href="{$item.linkurl}" target="_blank" class="red">跳转</a>{else /}无{/if}</td>
+                <td>{$item.writer}</td>
+                <td>{$item.click}</td>
+                <td>{if ($item.litpic != null)}<img src="{$item.litpic}" widtd="50px" height="30px" alt="">{else /}无{/if}</td>
+                <td>{$item.create_time}</td>
+                <td class="layui-form"><input type="checkbox" name="state" lay-skin="switch" dataurl="/{$path}/article/state/{$item.id}" dataid="{$item.id}" lay-filter="state" state="{$item.state}" lay-text="推荐|不推荐" {if $item.state == 1}checked{/if}></td>
+                <td class="layui-form"><input type="checkbox" name="status" lay-skin="switch" dataurl="/{$path}/article/status/{$item.id}" dataid="{$item.id}" lay-filter="status" status="{$item.status}" lay-text="显示|隐藏" {if $item.status == 1}checked{/if}></td>
+                <td class="czbtnbox">
+                  <a class="layui-btn layui-btn-normal layui-btn-sm" href="/{$path}/article/{$item.id}/edit"><i class="layui-icon layui-icon-edit"></i>编辑</a>
+                  <a class="layui-btn layui-btn-danger layui-btn-sm del" href="/{$path}/article/{$item.id}" lay-event="del"><i class="layui-icon layui-icon-delete"></i>删除</a></td>
+              </tr>
+            </tbody>
+            {/foreach}
+          </table>
+          <div class="bottom-left-box">
+            <div class="layui-inline fl">
+              <select name="arctype_id">
+                <option value="0" selected>所有栏目</option>
+                {foreach $datatype as $item}
+                {if $item->getData('type') != 5}
+                <option value="{$item.id}" {if $item.id == $keys.arctype_id}selected{/if}>{if $item.level != 0}|{else /}{/if}<?php echo str_repeat('-',$item['level']*4)?>{$item.title}</option>
+                {/if}
+                {/foreach}
+              </select>
+            </div>
+            <button class="layui-btn fl" id="move" lay-submit="">移 动</button>
+            <div class="layui-inline">
+              <select name="recpos_id">
+                <option value="0" selected>选择推荐位</option>
+                {foreach $recpos as $item}
+                <option value="{$item.id}">{$item.title}</option>
+                {/foreach}
+              </select>
+            </div>
+            <button class="layui-btn" id="recpos" lay-submit="">添 加</button>
+          </div>
+          <div class="clear"></div>
+          <!-- 分页 -->
+          {include file="common/page"/}
+          <div class="deleteall">
+            <input type="hidden" name="db" value="article">
+            <button class="layui-btn layui-btn-danger" id="deleteall" dataurl="/{$path}/pub/deleteall">批量删除</button>
+          </div>
+          <div class="clear"></div>
+        </form>
+        <div class="clear"></div>
+      </div>
+    </div>
+    <!-- 内容主体区域 -->
+  </div>
+</div>
+{include file="common/footer"/}
+<script>
+  // 提交推荐数据
+  $(function(){
+    $('#recpos').click(function(){
+      $.ajax({
+        url:"/{$path}/recposdata/add",
+        type:'POST',
+        data:$('form').serialize(),
+        dataType:'json',
+        success:function(data){
+          // console.log(data);
+          if(data.code == 1){
+            layer.msg(data.msg,{
+              icon:6,
+              time:600
+            },function(){
+              // 完成后刷新页面
+              window.location.reload();
+            });
+          }else{
+            layer.open({
+              title:'操作失败',
+              content:data.msg,
+              icon:5,
+              anim:6
+            });
+          }
+        }
+      });
+      return false;
+    });
+  });
+  $(function(){
+    $('#move').click(function(){
+      $.ajax({
+        url:"/{$path}/article/move",
+        type:'POST',
+        data:$('form').serialize(),
+        dataType:'json',
+        success:function(data){
+          // console.log(data);
+          if(data.code == 1){
+            layer.msg(data.msg,{
+              icon:6,
+              time:600
+            },function(){
+              // 完成后刷新页面
+              window.location.reload();
+            });
+          }else{
+            layer.open({
+              title:'操作失败',
+              content:data.msg,
+              icon:5,
+              anim:6
+            });
+          }
+        }
+      });
+      return false;
+    });
+  });
+</script>
+<script>
+//ajax+layui修改推荐
+layui.use(['form'], function () { // 自动化加载
+  var form = layui.form;
+  form.on('switch(state)', function(data){
+    var _this = $(this);
+    var x = data.elem.checked;//判断开关状态
+    if(x == false){
+      var state = 0;
+    }else{
+      var state = 1;
+    }
+    var id = $(this).attr('dataid');
+    var url = $(this).attr('dataurl');
+    $.ajax({
+      url:url,
+      type:'POST',
+      data:{id:id,state:state},
+      dataType:'json',
+      success:function(data){
+        // console.log(data);
+        if(data.code == 1){
+          layer.msg(data.msg,{
+            icon:6,
+            time:500
+          },function(){
+            // 完成后刷新页面
+            // window.location.reload();
+          });
+        }else{
+          layer.open({
+            title:'操作失败',
+            content:data.msg,
+            icon:5,
+            anim:6
+          });
+        }
+      }
+    });
+    return false;
+  });
+});
+</script>
+</body>
+</html>

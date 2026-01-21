@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head id="Head1">
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0;" name="viewport" />
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=0;" />
+<meta content="yes" name="apple-mobile-web-app-capable" />
+<meta content="black" name="apple-mobile-web-app-status-bar-style" />
+<meta content="telephone=no" name="format-detection" />
+<link rel="apple-touch-icon-precomposed" href="/mobile//mobile/images/common/touch-icon.png" />
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>{$syscon.webname}移动版</title>
+<meta name="keywords" content="{$syscon.keywords}" />
+<meta name="description" content="{$syscon.description}" />
+<link type="text/css" rel="stylesheet" href="/m/skin/css/reset.css" />
+<link type="text/css" rel="stylesheet" href="/m/skin/css/fontsstyle.css" />
+<link href="/m/skin/css/index.css" rel="stylesheet" type="text/css" />
+<link rel="stylesheet" type="text/css" href="/m/skin/css/common.css" />
+</head>
+<body>
+<div class="mian"> 
+  <!--header-->
+  {include file="common/head_m"/}
+  <!--banner-->
+  <div class="banner">
+    <div id="focus" class="focus">
+      <div class="hd">
+        <ul>
+          {foreach $litbanner as $key => $item}
+          <li></li>
+          {/foreach}
+        </ul>
+      </div>
+      <div class="bd">
+        <div >
+          <ul>
+            {foreach $litbanner as $key => $item}
+            <li><a><img src="{$item.litpic}" title="{$item.title}" alt="{$item.title}" width="320" /></a>
+            </li>
+            {/foreach}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!--nav-->
+  {include file="common/topnav_m"/}
+  <!--MIM-->
+  <div class="MIM" id="mim">
+    <div class="gg_title">
+      <h4>LEADER IN BUILDING PARTS INDUSTRY</h4>
+      <h3><a>（建筑配件厂家）</a></h3>
+    </div>
+    <div class="MIMBox"> <img src="/m/skin/img/min_middle.png"> </div>
+    <div class="bd">
+      <div class="mim">
+        <dl>
+          <dt><img src="/m/skin/img/20160708173908_50799.png"></dt>
+          <dd>
+            <h5>高精度</h5>
+            <p>碳钢由Q235B,Q345B,Q195B,45#,35#,25#等。合金钢由20MnTiB,35VB,40CrMO,35CrMO,40Cr等</p>
+          </dd>
+        </dl>
+      </div>
+      <div class="mim">
+        <dl>
+          <dt><img src="/m/skin/img/20160708171525_92757.png"></dt>
+          <dd>
+            <h5>主营产品</h5>
+            <p>三段式止水螺杆,穿墙螺杆,地脚螺栓钢筋马镫,楼梯护角,止水钢板,顶托</p>
+          </dd>
+        </dl>
+      </div>
+      <div class="mim">
+        <dl>
+          <dt><img src="/m/skin/img/20160708171532_29419.png"></dt>
+          <dd>
+            <h5>发货流程</h5>
+            <p>我厂和各大物流合作，装车及运输有专业人员跟随</p>
+          </dd>
+        </dl>
+      </div>
+      <div class="mim">
+        <dl>
+          <dt><img src="/m/skin/img/20160708171541_52773.png"></dt>
+          <dd>
+            <h5>用于用途</h5>
+            <p>广泛用于建筑工地，房屋建筑，工矿铁路，交通设施，电力金具等领域</p>
+          </dd>
+        </dl>
+      </div>
+      <div class="mim">
+        <dl>
+          <dt><img src="/m/skin/img/20160708171549_81785.png"></dt>
+          <dd>
+            <h5>选厂家好处</h5>
+            <p>省去中间商，直接找厂家购买为您省去一笔费用</p>
+          </dd>
+        </dl>
+      </div>
+      <div class="mim">
+        <dl>
+          <dt><img src="/m/skin/img/20160708171556_42201.png"></dt>
+          <dd>
+            <h5>优质服务</h5>
+            <p>我们有专业的销售团队为您服务，从生产到收货,使用一条龙服务跟踪</span></p>
+          </dd>
+        </dl>
+      </div>
+    </div>
+    <div class="hd">
+      <ul class="th_an">
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+      </ul>
+    </div>
+  </div>
+  <!--产品展示-->
+  <div class="cpzs">
+    <div class="gg_title">
+      <h4>PRODUCT</h4>
+      <h3><a href="list.php?tid=1">产品中心</a></h3>
+    </div>
+    <div class="cpBox">       
+      <ul>
+        {foreach $statem as $key => $item}
+        <li>
+          <a href="/article/{$item.id}.html" title="{$item.title}"><img src="{$item.litpic}" alt="{$item.title}"></a>
+          <p><a href="/article/{$item.id}.html" title="{$item.title}"> {$item.title}</a></p>
+        </li>
+        {/foreach}
+      </ul>
+    </div>
+    <div class="ckgd"> <a href="/arctype/2.html"><i class="lf"></i>查看更多<i class="rt"></i></a> </div>
+  </div>  
+  <div class="th" id="lxq">
+    <div class="gg_title">
+      <h4>Building accessories</h4>
+      <h3><a><b>建筑配件</b></a></h3>
+    </div>
+    <div class="thBox"> <img src="/m/skin/img/th.png"> </div>
+    <div class="bd">
+      <div class="lxq">
+        <dl>
+          <dt><img src="/m/skin/img/20160708173335_15419.png"></dt>
+          <dd>
+            <h5>专业生产</h5>
+            <p>丰富的制作经验，懂您的需求，<span>更懂您的要求</span></p>
+          </dd>
+        </dl>
+      </div>
+      <div class="lxq">
+        <dl>
+          <dt><img src="/m/skin/img/20160708173503_21621.png"></dt>
+          <dd>
+            <h5>质量保证</h5>
+            <p><span>精选材料，品质保障。</span>以质量树立品牌</p>
+          </dd>
+        </dl>
+      </div>
+      <div class="lxq">
+        <dl>
+          <dt><img src="/m/skin/img/20160708173521_51388.png"></dt>
+          <dd>
+            <h5>支持定制</h5>
+            <p><span>支持来图来样加工定制，</span>，各种型号，各种规格</p>
+          </dd>
+        </dl>
+      </div>
+      <div class="lxq">
+        <dl>
+          <dt><img src="/m/skin/img/20160708173540_48138.png"></dt>
+          <dd>
+            <h5>贴心服务</h5>
+            <p>拥有<span>专属客服，</span>热情解答，轻松无忧定制</p>
+          </dd>
+        </dl>
+      </div>
+    </div>
+    <div class="hd">
+      <ul class="th_an">
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+      </ul>
+    </div>
+  </div>
+  <!--展示-->
+  <!--4大优势-->
+  <div class="youshi" id="youshi">
+    <h3><a href="javascript:void(0);">优企<b>四大优势</b>与您合作的基石</a></h3>
+    <div class="bd">
+      <div class="youshiBox"> <img src="/m/skin/img/youshi01.jpg"> </div>
+      <div class="youshiBox"> <img src="/m/skin/img/20160709094504_67136.jpg"> </div>
+      <div class="youshiBox"> <img src="/m/skin/img/20160709094610_81667.jpg"> </div>
+      <div class="youshiBox"> <img src="/m/skin/img/20160709094642_69193.jpg"> </div>
+    </div>
+    <div class="ys_an hd">
+      <ul>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+      </ul>
+    </div>
+  </div>
+  <!--news-->
+  <div class="news">
+    <h4>NEWS</h4>
+    <h3><a href="list.php?tid=15">新闻动态</a></h3>
+    <div class="newsBox"> <a href="/arctype/8.html"><img src="/m/skin/img/news_tp.png"></a>
+      <ul class="list">
+        {foreach $art6 as $key => $item}
+        <li><a href="/article/{$item.id}.html" title="{$item.title}">{$item.title}</a></li>
+        {/foreach}
+       </ul>
+    </div>
+  </div> 
+  <!--footer--> 
+  {include file="common/footer_m"/}
+  <script type="text/javascript" src="/m/skin/js/jquery.js"></script> 
+  <script src="/m/skin/js/tools.js" type="text/javascript"></script> 
+  <script src="/m/skin/js/touchslide.1.1.js" type="text/javascript"></script> 
+  <!-- cb_mian[end] --> 
+  <script type="text/javascript">
+    TouchSlide({
+        slideCell: "#focus",
+        titCell: ".hd ul", //开启自动分页 autoPage:true ，此时设置 titCell 为导航元素包裹层
+        mainCell: ".bd ul",
+        effect: "leftLoop",
+        autoPlay: true, //自动播放
+        autoPage: true, //自动分页
+        delayTime: 500,
+        interTime: 2800
+    });
+    TouchSlide({ slideCell: "#youshi",autoPlay: true, interTime: 5000 });
+    TouchSlide({ slideCell: "#mim", autoPlay: true, interTime: 5000 });
+    TouchSlide({ slideCell: "#lxq", autoPlay: true, interTime: 5000 });
+  </script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{$data.msg}！</title>
+<script src="/static/js/jquery.min.js"></script>
+<script src="/static/layuiadmin/layui/layui.all.js"></script>
+</head>
+<body>
+<input type="hidden" id="msg" name="msg"  value="{$data.msg}" />
+<input type="hidden" id="url" name="url"  value="{$data.url}" />
+<input type="hidden" id="wait" name="wait"  value="6" />
+<script type="text/javascript">
+  var msg = $("#msg").val();
+  var urll = $("#url").val();
+  var wait = $("#wait").val();
+  (function(){
+    var index = layer.open({
+      title:'操作失败',
+      icon:5,
+      anim: 6, //默认动画风格
+      content: msg,
+      yes:function(index,layero){
+        location.href = urll;
+        layer.close(index);
+      }
+    });
+    var interval = setInterval(function(){
+      var time = --wait;
+      if(time <= 0) {
+        location.href = urll;
+        clearInterval(interval);
+      };
+    }, 800);
+  })();
+</script>
+</body>
+</html>

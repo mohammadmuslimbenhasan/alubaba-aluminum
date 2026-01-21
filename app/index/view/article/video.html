@@ -1,0 +1,111 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="X-UA-Compatible" content="IE=EmulateIE7" />
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>{$data.title}_{$syscon.webname}</title>
+<meta name="keywords" content="{$data.title},{$syscon.keywords}" />
+<meta name="description" content="{$syscon.description}" />
+<link href="/skin/css/common.css" rel="stylesheet" type="text/css" />
+<link href="/skin/css/style.css" rel="stylesheet" type="text/css" />
+<link href="/skin/css/temp.css" rel="stylesheet" type="text/css" />
+<link rel="stylesheet" rev="stylesheet" href="/skin/css/pshow2.css" type="text/css" />
+<link rel="stylesheet" rev="stylesheet" href="/skin/css/base_v4.css" type="text/css" />
+<script type="text/javascript" src="/skin/js/jquery-1.3.2.min.js"></script>
+<script type="text/javascript" src="/skin/js/ajax.js"></script>
+<script  type="text/javascript"></script>
+</head>
+<body>
+<!--header:end--> 
+{include file="common/head"/}
+<!--content:start-->
+{include file="common/banner"/}
+<div class="newscont">
+  <div class="content">
+    <div class="plc2"> 当前位置：
+      <a href='/index.html'>主页</a> >
+      {foreach $posnav as $key => $item}
+      <a href='/arctype/{$item.id}.html'>{$item.title} ></a>
+      {/foreach}
+    </div>
+    <div class="left2" style="float:right;">
+      <div class="left2top"> </div>
+      <div class="left2_main">
+        <div class="n_info_con" id="printableview">
+          <h1> {$data.title}</h1>
+          <div class="info_con_tit">
+            <div class="n_tit"> <!-- <span>文章出处：未知</span> --> <span>浏览次数：{$data.click}</span><span>发表时间：{$data.create_time|date="Y-m-d"}</span> </div>
+          </div>
+          <div id="cntrBody">
+            {if $data.video != null}
+            <link href="/static/css/video-js.css" rel="stylesheet">
+            <script src="/static/js/jquery.min.js"></script>
+            <script src="/static/js/video.min.js"></script>
+            <!-- 视频添加通用代码 -->
+            <div class="box">
+              <!-- poster标签内是视频的封面图 -->
+              <video id="my-video" class="video-js vjs-default-skin vjs-big-play-centered vjs-4-3" controls preload="auto" width="" height="" poster="{$data.litpic}" data-setup="{}">
+                <!-- 下方src内容是视频的路径 -->
+                <source src="{$data.video}" type="video/mp4">
+                <p class="vjs-no-js">
+                  您的浏览器版本太低请更换浏览器再试！！
+                  <a href="http://videojs.com/html5-video-support/" target="_blank">supports HTML5 video</a>
+                </p>
+              </video>
+            </div>
+            <!-- 控制部分 -->
+            <script type="text/javascript">
+              var myPlayer = videojs('my-video');
+              videojs("my-video").ready(function(){
+                var myPlayer = this;
+                //是否自动播放
+                myPlayer.play();
+              });
+            </script>
+            <!-- /视频添加通用代码 -->
+            {/if} 
+            {$type.topcon|raw}
+            {$data.body|raw}
+            {$type.bottomcon|raw}
+          </div>
+           <div class="gduo">
+            {if condition="$prev"}
+            上一篇：<a href='/article/{$prev.id}'>{$prev.title}</a> 
+            {else /}
+            <span>上一篇：暂时没有了~</span>
+            {/if}
+            {if condition="$next"}
+            上一篇：<a href='/article/{$next.id}'>{$next.title}</a> 
+            {else /}
+            <span>下一篇：暂时没有了~</span>
+            {/if}
+           </div>
+        </div>
+      </div>
+      <div class="left2bot"> </div>
+      <div class="n_info_con2">
+        <h4 class="t04">推荐产品</h4>
+        <div class="info_b">
+          {foreach $statep as $item}
+          <dl class=sear_dl>
+            <dt class='dt2'><a href='/article/{$item.id}.html'><img src='{$item.litpic}' alt='{$item.title}' /></a></dt>
+            <dd class='d2'><a href='/article/{$item.id}.html'>{$item.title}</a></dd>
+          </dl>
+          {/foreach}
+          <div class="clear"></div>
+        </div>
+      </div>
+    </div>
+    <div class="right2">
+      {include file="common/left"/}
+      </div>
+      <div class="right2bot"> </div>
+    </div>
+    <div class="clear"> </div>
+  </div>
+</div>
+<!--content:end--> 
+<!--footer:start--> 
+{include file="common/footer"/}
+</body>
+</html>

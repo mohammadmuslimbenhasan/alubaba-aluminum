@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-cn">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="renderer" content="webkit">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="PAGE-ENTER" content="RevealTrans(Duration=0,Transition=1)" />
+<title>{$type.title}_{$syscon.webname}</title>
+<meta name="keywords" content="{$type.title},{$syscon.keywords}" />
+<meta name="description" content="{$syscon.description}" />
+<link rel="stylesheet" type="text/css" href="/skin/css/animate.min.css" />
+<link rel="stylesheet" type="text/css" href="/skin/css/pintuer.css" />
+<link rel="stylesheet" type="text/css" href="/skin/css/owl.theme.default.min.css" />
+<link rel="stylesheet" type="text/css" href="/skin/css/owl.carousel.min.css" />
+<link rel="stylesheet" type="text/css" href="/skin/css/style.css" />
+<script type="text/javascript" src="/skin/js/jquery.min.js"></script>
+<script type="text/javascript" src="/skin/js/pintuer.js"></script>
+<script src="/skin/js/jquery.flexslider-min.js"></script>
+<script src="/skin/js/jquery.caroufredsel.packed.js"></script>
+<script src="/skin/js/owl.carousel.js"></script>
+<script src="/skin/js/wow.min.js"></script>
+<script src="/skin/js/animate.min.js"></script>
+<script src="/skin/js/main.js"></script>
+<!-- FOR IE9 below -->
+<!--[if lt IE 9]>
+  <script src="/skin/js/respond.js"></script>
+<![endif]-->
+</head>
+<body>
+{include file="common/head"/}
+{include file="common/banner"/}
+<!-- content begin-->
+<div id="fh5co-content_show" class="layout">
+  <div class="container margin-large-top" id="fh5co-content_show">
+    {include file="common/left"/}
+    <div class="xs8 xm9 wow fadeInRight">
+      <div class="title"><span class="float-right hidden-l">
+        <ul class="bread">
+          <li>当前位置:&nbsp;{include file="common/mb"/}</li>
+        </ul>
+        </span>
+        <h2 class="text-main padding-bottom title">{$type.title}</h2>
+      </div>
+      <div class="show_content padding-large-bottom">
+        <form class="form" action="/message" enctype="multipart/form-data" method="post">
+          <div class="form-group">
+            <div class="field">
+              <input type="text" class="input" id="xm" name="name" size="50" placeholder="请输入姓名" />
+            </div>
+          </div>
+          <div class="form-group">
+            <div class="field">
+              <input type="text" class="input" id="sj" name="tell" size="50" placeholder="请输入手机号码" />
+            </div>
+          </div>
+          <div class="form-group">
+            <div class="field">
+              <input type="text" class="input" id="gs" name="email" size="50"  placeholder="请输入邮箱" />
+            </div>
+          </div>
+          <div class="form-group">
+            <div class="field">
+              <textarea  class="input" id="nra" name="message" placeholder="请输入留言内容"></textarea>
+            </div>
+          </div>
+          <input type="hidden" name="dede_fields" value="xm,text;yx,text;nra,multitext;sj,text;mc,text;gs,text;dz,text;qq,text" />
+          <input type="hidden" name="dede_fieldshash" value="d973096a50322d7eb3fccf884b8f8bc3" />
+          <div class="form-button">
+            <button class="button bg-main margin-small-right" id="tj" type="submit">提交</button>
+            <button class="button bg-main" type="reset">重置</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- content end--> 
+{include file="common/footer"/}
+<!-- 留言模块 -->
+<!-- 引入文件 -->
+<link rel="stylesheet" href="/static/layui/css/layui.css">
+<script src="/static/layui/layui.all.js"></script>
+<script>
+  $(function(){
+    $('#tj').click(function(){
+      console.log($('.form').serialize());
+      $.ajax({
+        url:"/message",
+        type:'POST',
+        data:$('.form').serialize(),
+        dataType:'json',
+        success:function(data){
+          console.log(data);
+          if(data.code == 1){
+            layer.msg(data.msg,{
+              icon:6,
+              time:2000
+            },function(){
+              window.location.reload();
+            });
+          }else{
+            layer.open({
+              title:'操作失败',
+              content:data.msg,
+              icon:5,
+              anim:6
+            });
+          }
+        }
+      });
+      return false;
+    })
+  })
+</script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>推荐位</title>
+  <meta name="renderer" content="webkit">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="/static/layui/css/layui.css">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<div class="layui-layout layui-layout-admin">
+  {include file="common/head"/}
+  <div class="layui-body">
+    <!-- 内容主体区域 -->
+    <div class="layui-card">
+      <div class="layui-card-header box-header">
+        <a class="layui-btn layuiadmin-btn-list" href="/{$path}/recpos/create">添加推荐位</a>
+        <a class="layui-btn layui-btn-normal" href="/{$path}/arctype">返回文章栏目</a>
+        {include file="common/total"/}
+      </div>
+      <div class="layui-card-body">
+        <form  class="layui-form" method="post">
+          <table class="layui-table">
+            <colgroup>
+              <col>
+            </colgroup>
+            <thead>
+              <tr>
+                <th>推荐位ID</th>
+                <th>名称</th>
+                <th>推荐位类型</th>
+                <th>排序</th>
+                <th>文章数量</th>
+                <th>查看数据</th>
+                <th>操作</th>
+              </tr> 
+            </thead>
+            {foreach $data as $key=>$item}
+            <tbody>
+              <tr>
+                <td>{$item.id}</td>
+                <td>{$item.title}</td>
+                <td>{if $item.type == 1}文章类型{elseif $item.type == 2/}单页类型{elseif $item.type == 3/}商品类型{else/}视频类型{/if}</td>
+                <td><input type="text" class="layui-input input-sort" name="sort" value="{$item.sort}" dataid="{$item.id}" dataurl="/{$path}/recpos/sort/{$item.id}"></td>
+                <td>{$item->recposdata->count()}</td>
+                <td>
+                  <a class="layui-btn layui-btn-sm" href="/{$path}/recposdata/read/{$item.id}">查看数据</a>
+                </td>
+                <td class="czbtnbox">
+                  <a class="layui-btn layui-btn-normal layui-btn-sm" href="/{$path}/recpos/{$item.id}/edit"><i class="layui-icon layui-icon-edit"></i>编辑</a>
+                  <a class="layui-btn layui-btn-danger layui-btn-sm del" href="/{$path}/recpos/{$item.id}"><i class="layui-icon layui-icon-delete"></i>删除</a>
+                </td>
+              </tr>
+            </tbody>
+            {/foreach}
+          </table>
+          <!-- 分页 -->
+          {include file="common/page"/}
+        </form>
+      </div>
+    </div>
+    <!-- 内容主体区域 -->
+  </div>
+</div>
+{include file="common/footer"/}
+</body>
+</html>

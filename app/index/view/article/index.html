@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en-US">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{$type.title}_{$syscon.webname}</title>
+  <meta name="keywords" content="{$type.title},{$syscon.keywords}" />
+  <meta name="description" content="{$syscon.description}" />
+  <link rel='stylesheet' href='/wp-content/themes/astra/assets/css/minified/main.min.css'>
+  <link rel='stylesheet' href='/wp-content/themes/astra/assets/css/minified/style.css'>
+  <link rel='stylesheet' href='/wp-content/themes/astra/assets/css/minified/style-inline.css'>
+  <link rel='stylesheet' href='/wp-content/plugins/elementor/assets/css/frontend.min.css'>
+  <link rel='stylesheet' href='/wp-content/themes/astra/assets/css/minified/frontend-inline-page.css'>
+  <link rel='stylesheet' href='/wp-content/plugins/elementor/assets/css/widget-accordion.min.css'>
+  <link rel='stylesheet' href='/wp-content/plugins/elementor/assets/lib/font-awesome/css/fontawesome.min.css'>
+  <link rel='stylesheet' href='/wp-content/plugins/elementor/assets/lib/font-awesome/css/solid.min.css'>
+</head>
+
+<body
+  class="wp-singular page-template-default page page-id-13 wp-custom-logo wp-embed-responsive wp-theme-astra ehf-template-astra ehf-stylesheet-astra ast-desktop ast-page-builder-template ast-no-sidebar astra-4.11.13 ast-single-post ast-replace-site-logo-transparent ast-inherit-site-logo-transparent ast-theme-transparent-header ast-hfb-header elementor-default elementor-kit-4 elementor-page elementor-page-13">
+  <div class="hfeed site" id="page">
+    {include file="common/head"/}
+    <div id="content" class="site-content">
+      <div class="ast-container">
+        <div id="primary" class="content-area primary">
+          <main id="main" class="site-main">
+            <article class="post-13 page type-page status-publish ast-article-single" id="post-13"
+              itemscope="itemscope">
+              <header class="entry-header ast-no-title ast-header-without-markup">
+              </header> <!-- .entry-header -->
+              <div class="entry-content clear" itemprop="text">
+                <div data-elementor-type="wp-page" data-elementor-id="13" class="elementor elementor-13">
+                  <div class="elementor-element elementor-element-19b8c8c e-flex e-con-boxed e-con e-parent"
+                    data-id="19b8c8c" data-element_type="container"
+                    data-settings="{&quot;background_background&quot;:&quot;classic&quot;}"
+                    style="background-image: url({$pic.banner});">
+                    <div class="e-con-inner">
+                      <div class="elementor-element elementor-element-372848a e-con-full e-flex e-con e-child"
+                        data-id="372848a" data-element_type="container">
+                        <div
+                          class="elementor-element elementor-element-0ccf104 elementor-widget elementor-widget-heading"
+                          data-id="0ccf104" data-element_type="widget" data-widget_type="heading.default">
+                          <div class="elementor-widget-container">
+                            <h1 class="elementor-heading-title elementor-size-default">{$data.title}</h1>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div><!-- .entry-content .clear -->
+            </article><!-- #post-## -->
+            <div class="content_box">
+              {$data.body|raw}
+            </div>
+          </main><!-- #main -->
+        </div><!-- #primary -->
+      </div> <!-- ast-container -->
+    </div><!-- #content -->
+    {include file="common/footer"/}
+  </div><!-- #page -->
+</body>
+
+</html>

@@ -1,0 +1,21 @@
+<div class="layui-side left-nav">
+    <div class="layui-side-scroll">
+      <!-- 左侧导航区域（可配合layui已有的垂直导航） -->
+      <ul class="layui-nav layui-nav-tree">
+    {foreach $authnav as $key => $item}
+    {if $item.menu != 0}
+    <li class="layui-nav-item">
+      <a class="" href="javascript:;"><i class="layui-icon {$item.icon}"></i><cite>{$item.title}</cite></a>
+      {notempty name="$item.son"}
+      {foreach $item.son as $k => $v}
+      {if $v.menu != 0}
+    <dl class="layui-nav-child"><dd><a href="/{$path}/{$v.linkurl}">{$v.title}</a></dd></dl>
+      {/if}
+      {/foreach}
+      {/notempty}
+  </li>
+    {/if}
+    {/foreach}
+      </ul>
+    </div>
+  </div>

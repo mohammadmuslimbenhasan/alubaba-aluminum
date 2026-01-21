@@ -1,0 +1,40 @@
+<div class="layui-header">
+    <div class="layui-logo"><a class="logo" href="/{$path}">{$sys.cmsname}</a></div>
+    <!-- 头部区域（可配合layui 已有的水平导航） -->
+    <ul class="layui-nav layui-layout-left header-nav">
+      <!-- 移动端显示 -->
+      <li class="fl layui-hide-sm">
+        <div class="topmenu">
+        <i class="layui-icon layui-icon-spread-left"></i>
+        <span>显示菜单</span>
+        </div>
+      </li>
+      <li class="fl layui-hide-xs"><a href="/{$path}/clear" id="clear" target="_blank"><i class="layui-icon layui-icon-refresh-3"></i>清除缓存</a></li>
+      <li class="fl layui-hide-xs"><a href="/" target="_blank"><i class="layui-icon layui-icon-website"></i>网站首页</a></li>
+      {foreach $navlist as $key => $item}
+      <li class="fl layui-hide-xs"><a href="/{$path}/{$item.url}"><i class="{$item.icon}"></i>{$item.title}</a></li>
+      {/foreach}
+      <li class="fl">
+        <button class="layui-btn layui-btn-radius layui-btn-sm layui-btn-normal" href="javascript:void(0)" onclick="history.back();">
+          <i class="layui-icon layui-icon-return"></i>
+          &nbsp;返回&nbsp;
+        </button>
+      </li>
+    </ul>
+    <!-- 右侧内容 -->
+    <ul class="layui-nav layui-layout-right header-nav">
+      <li class="fl " lay-unselect>
+        <a href="javascript:;" id="sitemap" dataurl="/{$path}/sitemap">
+          <i class="layui-icon layui-icon-link"></i>
+          生成网站地图
+        </a>
+      </li>
+      <li class="layui-nav-item">
+        <a href="javascript:;"><i class="layui-icon layui-icon-username"></i>{:session('admin.name')}</a>
+        <dl class="layui-nav-child">
+          <dd><a href="javascript:;" id="exit" dataurl="/{$path}/exit" class="tc">退出管理</a></dd>
+        </dl>
+      </li>
+    </ul>
+  </div>
+  {include file="common/authnav"/}

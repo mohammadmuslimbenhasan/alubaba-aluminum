@@ -1,0 +1,39 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>{$type.title}_{$syscon.webname}</title>
+<meta name="keywords" content="{$type.title},{$syscon.keywords}" />
+<meta name="description" content="{$syscon.description}" />
+<link href="/skin/css/style.css" rel="stylesheet" type="text/css" />
+<script src="/skin/js/jquery.min.js" type="text/javascript"></script>
+<script src="/skin/js/jquery.hhservice.js" type="text/javascript"></script>
+<style>
+  .list ul li{display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;}
+</style>
+</head>
+<body>
+{include file="common/head"/}
+{include file="common/left"/}
+<div class="main container">
+  <div class="list">
+    <ul>
+      {foreach $data as $item}
+      <li>
+        <a href="/article/{$item.id}.html"><b>{$item.title}</b></a> <span>{$item.create_time|date="Y-m-d"}</span>
+      </li>
+      {/foreach}
+    </ul>
+    <div class="clear"></div>
+  </div>
+  <div class="pagess">
+    {$data|raw}
+  </div>
+</div>
+<div class="clear"></div>
+{include file="common/footer"/}
+</body>
+</html>

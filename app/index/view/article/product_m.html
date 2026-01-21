@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0;" name="viewport" />
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=0;" />
+<meta content="yes" name="apple-mobile-web-app-capable" />
+<meta content="black" name="apple-mobile-web-app-status-bar-style" />
+<meta content="telephone=no" name="format-detection" />
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>{$data.title}_{$syscon.webname}</title>
+<meta name="keywords" content="{$data.title},{$syscon.keywords}" />
+<meta name="description" content="{$syscon.description}" />
+<script type="text/javascript" src="/m/skin/js/jquery1.js"></script>
+<script type="text/javascript" src="/m/skin/js/jquery.js"></script>
+<link href="/m/skin/css/fontsstyle.css" rel="stylesheet" />
+<link href="/m/skin/css/reset.css" rel="stylesheet" type="text/css" />
+<link href="/m/skin/css/common.css" rel="stylesheet" />
+<link href="/m/skin/css/prlist.css" rel="stylesheet" />
+</head>
+<body>
+{include file="common/head_m"/}
+{include file="common/topnav_m"/}
+{include file="common/nav_m"/}
+<div class="ProductDetailed">
+  <h3> {$data.title}</h3>
+  <div class="ProductScroll_img">
+    <div class="pro_gd j-slide-np">
+      <div class="m-nowra">
+        <div class="prev"> </div>
+        <div class="no_ov">
+          <div class="m-box"> 
+          <img src='{$data.litpic}' width="100%" />          
+          </div>
+        </div>
+        <div class="next"> </div>
+      </div>
+    </div>
+    <p> </p>
+  </div>
+  <div class="TabBarBox">
+    <ul>
+      <li class="TabBarNow"><a href="#DetailedSpan">产品详情</a></li>
+      <li><a href="#order">微信客服</a></li>
+    </ul>
+  </div>
+  <div id="DetailedSpan" class="DetailedSpan">
+    {$type.topcon|raw}
+    {$data.body|raw}
+    {$type.bottomcon|raw}
+    <br>{$syscon.listcon|raw}
+  </div>
+  <div class="ProductTitle" id="order"> <span class="fl">微信客服</span><span class="fr"><a href="tel:16631033958">16631033958</a></span></div>
+  <form action="/plus/diy.php" enctype="multipart/form-data" method="post">
+        <input type="hidden" name="action" value="post" />
+        <input type="hidden" name="diyid" value="1" />
+        <input type="hidden" name="do" value="2" />
+  <table class="formSpan">
+    <img src="{$pic.weixin}" alt="" style="width:60%;border:solid 1px #259c86;display:block; margin:30px auto">
+  </table>
+  </form>
+</div>
+{include file="common/footer_m"/}
+</body>
+<script type="text/javascript" src="/m/skin/js/sdw_mobile.js"></script>
+<script type="text/javascript" src="/m/skin/js/tools.js"></script>
+</html>
+</div>
+<script type="text/javascript">
+  $(".DetailedSpan img").each(function() {
+    if ($(this).attr("src").indexOf("/UploadFiles") != -1) {
+        $(this).removeAttr("width");
+        $(this).removeAttr("style");
+        $(this).removeAttr("height");
+    }
+  });
+  $(".DetailedSpan table").each(function() {
+    //        if ($(this).attr("src").indexOf("/UploadFiles") != -1)
+    //        {
+    $(this).removeAttr("width");
+    $(this).css("width", "100%");
+    $(this).css({ display: "block", marginLeft: "auto", marginRight: "auto" })
+    //        
+    //}
+  });
+//   $(".DetailedSpan table td").each(function() {
+//        $(this).removeAttr("width"); 
+//        $(this).removeAttr("style");
+//      
+//    });
+</script>

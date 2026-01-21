@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="initial-scale=1.0, maximum-scale=1, user-scalable=no">
+<title>{$type.title}_{$syscon.webname}</title>
+<meta name="keywords" content="{$type.title},{$syscon.keywords}" />
+<meta name="description" content="{$syscon.description}" />
+<link href="/favicon.ico" rel="shortcut icon" type="image/x-icon" />
+<link rel="stylesheet" type="text/css" href="/m/skin/css/common.css" /><!--手机菜单-->
+<link rel="stylesheet" type="text/css" href="/m/skin/css/nav.css" />
+<link rel="stylesheet" type="text/css" href="/m/skin/css/main.css" />
+<script type="text/javascript" src="/m/skin/js/jquery-2.1.1.min.js"></script>
+<script type="text/javascript" src="/m/skin/js/nav.js"></script><!--banner-->
+<link rel="stylesheet" type="text/css" href="/m/skin/css/styles.css" />
+<script type="text/javascript" src="/m/skin/js/jquery-1.8.3.min.js"></script>
+<script type="text/javascript" src="/m/skin/js/banner.js"></script>
+<style>
+#allmap{ width:100%; height:350px;}
+</style>
+</head>
+<body>
+<!--头部-->
+{include file="common/head_m"/}
+{include file="common/mb_m"/}
+<!--内页内容-->
+<div class="in-content">
+  <div class="in-about">
+    <p style="color: rgb(0, 0, 0); font-size: medium; text-align: center;">
+    <strong>{$syscon.gsmc}</strong></p>
+    <p style="color: rgb(0, 0, 0); font-size: medium; text-align: center;">
+      联系人：你</p>
+    <p style="color: rgb(0, 0, 0); font-size: medium; text-align: center;">
+      电话：<span style="color:#ff0000;">{$syscon.tell}</span>(微信同号)</p>
+    <p style="color: rgb(0, 0, 0); font-size: medium; text-align: center;">
+      邮箱：{$syscon.email}</p>
+    <p style="color: rgb(0, 0, 0); font-size: medium; text-align: center;">
+      网址：{$syscon.basehost}</p>
+    <p style="color: rgb(0, 0, 0); font-size: medium; text-align: center;">
+      地址：{$syscon.address}</p>
+    <br/>
+    <div id="allmap"></div>
+  </div>
+</div>
+<!--底部-->
+{include file="common/footer_m"/}
+<script src="/skin/js/jquery-1.4.2.min.js"></script>
+<script src="/skin/js/map.js"></script>
+<script>
+  $(function () {
+    ShowMap('114.511783,36.808026', 'cname', 'address', 'tel', 'fax', 'email', '17');
+  })
+  function ShowMap(zuobiao, name, addrsee, phone, chuanzhen, email, zoom) {
+    var arrzuobiao = zuobiao.split(',');
+    var map = new BMap.Map("allmap");
+    map.centerAndZoom(new BMap.Point(arrzuobiao[0], arrzuobiao[1]), zoom);
+    map.addControl(new BMap.NavigationControl());
+    var marker = new BMap.Marker(new BMap.Point(arrzuobiao[0], arrzuobiao[1]));
+    map.addOverlay(marker);
+    var infoWindow = new BMap.InfoWindow('<p style="text-align:center">{$syscon.address}</p>');
+    marker.addEventListener("click", function () {
+      this.openInfoWindow(infoWindow);
+    });
+    marker.openInfoWindow(infoWindow);
+  }
+</script>
+</body>

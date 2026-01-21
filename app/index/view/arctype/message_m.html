@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html><head>
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8">
+<title>{$type.title}_{$syscon.webname}</title>
+<meta name="keywords" content="{$type.title},{$syscon.keywords}" />
+<meta name="description" content="{$syscon.description}" />
+<meta name="viewport" content="width=device-width,minimum-scale=1.0,maximum-scale=1.0,initial-scale=1.0" />
+<meta content="yes" name="apple-mobile-web-app-capable" />
+<meta content="black" name="apple-mobile-web-app-status-bar-style" />
+<meta content="telephone=no" name="format-detection" />
+<link rel="stylesheet" type="text/css" href="/m/css/base.css" media="screen" />
+<link rel="stylesheet" type="text/css" href="/m/css/index.css" media="screen" />
+<link type="text/css" rel="stylesheet" href="/m/css/jquery.mmenu.all.css" />
+<script type="text/javascript" src="/m/js/jquery-1.9.0.min.js"></script>
+<script type="text/javascript" src="/m/js/screensize.js"></script>
+<script type="text/javascript" src="/m/js/swipe.js"></script>
+<script type="text/javascript" src="/m/js/jquery.mmenu.all.min.js"></script>
+<link rel="stylesheet" type="text/css" href="/m/css/subpage.css" />
+<style>
+#mm-2 {
+    display: block!important;
+}
+</style>
+</head>
+{include file="common/head_m"/}
+<div class="bg_b"><img src="{$pic.mlist1}" alt=""></div>
+<div class="prolist">
+  <form class="form" action="/message" enctype="multipart/form-data" method="post">
+    <ul class="luy">
+      <li>姓名：<input type="text" name="name" id="name" class="kuang"></li>
+      <li>电话：<input type="text" name="tell" id="tel" class="kuang"></li>
+      <li>邮箱：<input type="text" name="email" id="email" class="kuang"></li>
+      <li>内容：<textarea name="message" id="cont"></textarea></li>
+      <li><input type="submit" class="tijiao" id='tj' value="提 交"></li>
+   </ul>
+  </form>
+</div>
+<!-- 留言模块 -->
+<!-- 引入文件 -->
+<link rel="stylesheet" href="/static/layui/css/layui.css">
+<script src="/static/layui/layui.all.js"></script>
+<script>
+  $(function(){
+    $('#tj').click(function(){
+      console.log($('.form').serialize());
+      $.ajax({
+        url:"/message",
+        type:'POST',
+        data:$('.form').serialize(),
+        dataType:'json',
+        success:function(data){
+          console.log(data);
+          if(data.code == 1){
+            layer.msg(data.msg,{
+              icon:6,
+              time:2000
+            },function(){
+              window.location.reload();
+            });
+          }else{
+            layer.open({
+              title:'操作失败',
+              content:data.msg,
+              icon:5,
+              anim:6
+            });
+          }
+        }
+      });
+      return false;
+    })
+  })
+</script>
+<!-- foot部分   -->
+{include file="common/footer_m"/}
+</body>
+</html>

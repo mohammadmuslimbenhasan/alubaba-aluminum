@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0;"
+        name="viewport" />
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=0;" />
+<meta content="yes" name="apple-mobile-web-app-capable" />
+<meta content="black" name="apple-mobile-web-app-status-bar-style" />
+<meta content="telephone=no" name="format-detection" />
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>{$type.title}_{$syscon.webname}</title>
+<meta name="keywords" content="{$type.title},{$syscon.keywords}" />
+<meta name="description" content="{$syscon.description}" />
+<script type="text/javascript" src="/m/skin/js/jquery1.js"></script>
+<script type="text/javascript" src="/m/skin/js/jquery.js"></script>
+<link href="/m/skin/css/fontsstyle.css" rel="stylesheet" />
+<link href="/m/skin/css/reset.css" rel="stylesheet" type="text/css" />
+<link href="/m/skin/css/common.css" rel="stylesheet" />
+<link href="/m/skin/css/prlist.css" rel="stylesheet" />
+</head>
+<body>
+{include file="common/head_m"/}
+{include file="common/topnav_m"/}
+<!--content:start-->
+{include file="common/nav_m"/}
+<div class="content"> 
+  <div class="cont_c">
+    {$type.body|raw}
+    {if $type.id == 7}
+    {include file="common/ditu"/}
+    {/if}
+  </div>
+</div>
+<!--content:end-->
+{include file="common/footer_m"/}
+</body>
+<script type="text/javascript" src="/m/skin/js/sdw_mobile.js"></script>
+<script type="text/javascript" src="/m/skin/js/tools.js"></script>
+</html>
+<script type="text/javascript">
+     $(".cont_c p").css("width", "100%");
+    $(".cont_c img").each(function() {
+        var width = $(this).attr("width");
+        if (width > 300) {
+            //$(this).css("float", "left");
+            $(this).attr("width", "95%");
+        }
+    });
+     $(".cont_c img").each(function() {
+        if ($(this).attr("src").indexOf("/UploadFiles") != -1) {
+            $(this).removeAttr("width");
+            $(this).removeAttr("style");
+            $(this).removeAttr("height");
+        }
+    });
+    $(".cont_c table").each(function() {
+        //        if ($(this).attr("src").indexOf("/UploadFiles") != -1)
+        //        {
+        $(this).removeAttr("width");
+        $(this).css("width", "100%");
+        $(this).css({ display: "block", marginLeft: "auto", marginRight: "auto" })
+        //        
+        //}
+    });
+   $(".cont_c table td").each(function() {
+        $(this).removeAttr("width"); 
+        $(this).removeAttr("style");
+    });
+</script>

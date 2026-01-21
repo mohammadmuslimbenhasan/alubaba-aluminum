@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>修改规则</title>
+  <meta name="renderer" content="webkit">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="/static/layui/css/layui.css">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<div class="layui-layout layui-layout-admin">
+  {include file="common/head"/}
+  <div class="layui-body">
+    <!-- 内容主体区域 -->
+    <div class="layui-card">
+      <div class="layui-card-header box-header">修改规则</div>
+      <div class="layui-card-body">
+        <form class="layui-form">
+          <input type="hidden" name="id" value="{$data1.id}">
+          <div class="layui-form-item layui-col-xl3">
+            <label class="layui-form-label">中文名称：</label>
+            <div class="layui-input-block">
+              <input type="text" name="title" lay-verify="required" placeholder="请输入规则中文名称" class="layui-input" value="{$data1.title}">
+            </div>
+          </div>
+          <div class="layui-form-item layui-col-xl3">
+            <label class="layui-form-label">英文名称：</label>
+            <div class="layui-input-block">
+              <input type="text" name="name" lay-verify="required" placeholder="请输入规则英文名称" class="layui-input" value="{$data1.name}">
+            </div>
+          </div>
+          <div class="layui-form-item layui-col-xl3">
+            <label class="layui-form-label">链接地址：</label>
+            <div class="layui-input-block">
+              <input type="text" name="linkurl" lay-verify="required" placeholder="请输入链接地址" class="layui-input" value="{$data1.linkurl}">
+            </div>
+          </div>
+          <div class="layui-form-item layui-col-xl3">
+            <label class="layui-form-label">访问状态：</label>
+            <div class="layui-input-block">
+              <input type="radio" name="status" value="1" title="允许"{if $data1.status == 1} checked{/if}>
+              <input type="radio" name="status" value="0" title="禁用"{if $data1.status == 0} checked{/if}>
+            </div>
+          </div>
+          <div class="layui-form-item layui-col-xl3">
+            <label class="layui-form-label">类型：</label>
+            <div class="layui-input-block">
+              <select name="level" lay-filter="level">
+                <option value="1"{if $data1.level == 1} selected{/if}>项目</option>
+                <option value="2"{if $data1.level == 2} selected{/if}>模块</option>
+                <option value="3"{if $data1.level == 3} selected{/if}>操作</option>
+              </select>
+            </div>
+          </div>
+          <div class="layui-form-item layui-col-xl3">
+            <label class="layui-form-label">父节点：</label>
+            <div class="layui-input-block pidbox">
+              <select name="pid" class="pid">
+                {foreach $data as $key=>$item}
+                <option value="{$item.id}"{if $data1.pid == $item.id} selected{/if}>{$item.title}</option>
+                {/foreach}
+              </select>
+            </div>
+          </div>
+          <div class="layui-form-item layui-col-xl3">
+            <label class="layui-form-label">是否校验：</label>
+            <div class="layui-input-block">
+                <input type="radio" name="type" value="1" title="是"{if $data1.type == 1} checked{/if}>
+                <input type="radio" name="type" value="0" title="否"{if $data1.type == 0} checked{/if}>
+            </div>
+          </div>
+          <div class="layui-form-item layui-col-xl3">
+            <label class="layui-form-label">排序：</label>
+            <div class="layui-input-block">
+              <input type="text" name="sort" lay-verify="required" placeholder="从小到大排列" class="layui-input" value="{$data1.sort}">
+            </div>
+          </div>
+          <div class="clear"></div>
+          <div class="line-footer"></div>
+          <div class="layui-footer footer-btn">
+            <button class="layui-btn" id="update" dataurl="/{$path}/authRule/{$data1.id}">立即提交</button>
+            <button type="reset" class="layui-btn layui-btn-primary">重置</button>
+            <a class="layui-btn" href="/{$path}/arctype">返回</a>
+          </div>
+        </form>
+      </div>
+    </div>
+    <!-- 内容主体区域 -->
+  </div>
+</div>
+{include file="common/footer"/}
+<script>
+// select监听添加父节点
+layui.use(['form'], function() {
+  form=layui.form;
+  form.on('select(level)', function(data){
+    var val=data.value;
+    $.ajax({
+      url:"/{$path}/authRule/select",
+      type:'POST',
+      data:{id:val},
+      dataType:'json',
+      success:function(data){
+        console.log(data);
+        if(data.code == 1){
+          layer.msg('OK',{
+            icon:6,
+            time:50
+          },function(){
+            var title = 99;
+            if (data != "" && data != null) {
+                var arr = data.value;
+                var lev = data.lev;
+                console.log(lev);
+                if (lev == 1) {
+                var html = '<option value="0" selected>根节点</option>';
+                console.log(html);
+                $('.pid').html('');
+                $('.pid').append(html);
+              }else{
+                var html = '';
+                for (var i = 0; i < arr.length; i++) {
+                    html += '<option value="' + arr[i].id + '">' + arr[i].title + '</option>';
+                }
+                console.log(html);
+                $('.pid').html('');
+                $('.pid').append(html);
+              }
+              form.render();//没有写这个，操作后没有效果
+            }
+          });
+        }else{
+          layer.open({
+            title:'操作失败',
+            content:data.msg,
+            icon:5,
+            anim:6
+          });
+        }
+      }
+    });
+    return false;
+  });
+});
+</script>
+</body>
+</html>

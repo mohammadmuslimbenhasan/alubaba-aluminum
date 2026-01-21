@@ -1,0 +1,30 @@
+<div class="layui-header">
+    <div class="layui-logo"><a class="logo" href="/{$path}">网站管理系统 v6.3</a></div>
+    <!-- 头部区域（可配合layui 已有的水平导航） -->
+    <ul class="layui-nav layui-layout-left header-nav">
+      <!-- 移动端显示 -->
+      <li class="fl layui-hide-sm">
+        <div class="topmenu">
+        <i class="layui-icon layui-icon-spread-left"></i>
+        <span>显示菜单</span>
+        </div>
+      </li>
+      <li class="fl layui-hide-xs"><a href="/{$path}/clear" id="clear" target="_blank"><i class="layui-icon layui-icon-refresh-3"></i>清除缓存</a></li>
+      <li class="fl">
+        <button class="layui-btn layui-btn-radius layui-btn-sm layui-btn-normal" href="javascript:void(0)" onclick="history.back();">
+          <i class="layui-icon layui-icon-return"></i>
+          &nbsp;返回&nbsp;
+        </button>
+      </li>
+    </ul>
+    <!-- 右侧内容 -->
+    <ul class="layui-nav layui-layout-right header-nav">
+      <li class="layui-nav-item">
+        <a href="javascript:;"><i class="layui-icon layui-icon-username"></i>{:session('admin.name')}</a>
+        <dl class="layui-nav-child">
+          <dd><a href="/{$path}/login/exit" id="exit" class="tc">退出管理</a></dd>
+        </dl>
+      </li>
+    </ul>
+  </div>
+  {include file="common/authnav1"/}

@@ -1,0 +1,74 @@
+<script>
+// layui多图上传litipics
+layui.use('upload', function(){
+  var upload = layui.upload;
+  var litpics = [];
+  //执行实例
+  var uploadInst = upload.render({
+    elem: '.litpics' //绑定元素
+    ,url: '/{$path}/uploadlitpic' //上传接口
+    ,accept: 'images' //允许上传的文件类型
+    ,number: 100 //上传的数量
+    ,size: 10240 //文件大小（KB）
+    ,exts: 'jpg|png|jpeg' // 文件格式
+    ,multiple: true //是否允许选择多个文件
+    ,auto: true //选定文件后是否自动上传
+    ,choose: function(obj) {
+      var files = this.files = obj.pushFile(); //将每次选择的文件追加到文件队列
+    }
+    ,before: function(obj) {
+      layer.msg('图片上传中...', {
+          icon: 16,
+          shade: 0.01,
+          time: 0
+        });
+    }
+    ,done: function(res,index){
+      delete this.files[index]//移除队列中文件 ---这很重要防止之前的图片重复上传
+      // 获取indexid并组合数组
+      var num = index.indexOf('-');
+      var id = index.substring(num + 1);
+      var arr = [];
+      arr.id = id;
+      arr.msg = res.msg;
+      arr.filename = res.filename;
+      litpics.push(arr);
+      if(res.status == 0) {
+        return layer.msg(res.msg);
+      }
+    }
+    ,allDone: function(obj){ //多文件上传完毕后的状态回调
+      // 数组排序
+      litpics.sort((a, b) => {
+        if (a.id < b.id) {
+          return -1;
+        }
+        if (a.id > b.id) {
+          return 1;
+        }
+        return 0;
+      });
+      litpics.forEach((item, index) => {
+        $('#slide-pc-priview').append('<li class="item_img"><div class="operate"><i class="toleft layui-icon"></i><i class="toright layui-icon"></i><i  class="close layui-icon"></i></div><img src="' + item.msg + '" class="img" ><input type="hidden" name="litpics[]" value="' + item.msg + '" /></li>');
+      });
+      litpics = []; // 清空lipics
+      layer.close(layer.msg()); //关闭上传提示窗口
+    }
+  });
+});
+//点击多图上传的X,删除当前的图片    
+$("body").on("click",".close",function(){
+  $(this).closest("li").remove();
+});
+//多图上传点击<>左右移动图片
+$("body").on("click",".pic-more ul li .toleft",function(){
+  var li_index=$(this).closest("li").index();
+  if(li_index>=1){
+    $(this).closest("li").insertBefore($(this).closest("ul").find("li").eq(Number(li_index)-1));
+  }
+});
+$("body").on("click",".pic-more ul li .toright",function(){
+  var li_index=$(this).closest("li").index();
+  $(this).closest("li").insertAfter($(this).closest("ul").find("li").eq(Number(li_index)+1));
+});
+</script>

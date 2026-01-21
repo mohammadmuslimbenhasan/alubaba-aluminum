@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="zh-cn">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>{$syscon.webname}</title>
+<meta name="keywords" content="{$syscon.keywords}" />
+<meta name="description" content="{$syscon.description}" />
+<meta name="author" content="order by adminbuy.cn" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta content="yes" name="apple-mobile-web-app-capable">
+<meta content="black" name="apple-mobile-web-app-status-bar-style">
+<meta content="email=no" name="format-detection">
+<link href="/skin/css/pintuer.css" rel="stylesheet"/>
+<link href="/skin/css/swiper-bundle.min.css" rel="stylesheet"/>
+<script src="/skin/js/jquery.js"></script>
+<script src="/skin/js/pintuer.js"></script>
+<script src="/skin/js/respond.min.js"></script>
+<link href="/skin/css/style.css" type="text/css" rel="stylesheet" />
+<link href="/skin/css/video-js.css" rel="stylesheet"> 
+<script src="/skin/js/video.min.js"></script>
+<script src="/skin/js/swiper-bundle.min.js"></script>
+<script type="text/javascript" src="/static/js/jquery.min.js"></script>
+<script type="text/javascript" src="/static/js/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+{include file="common/head"/}
+<div class="swiper mySwiper" style="background-color: #f5f5f5">
+  <div class="swiper-wrapper">
+    {foreach $banner as $key => $item}
+    <div class="swiper-slide"><a href="{$item.linkurl}.html"><img src="{if $item.litpic != null}{$item.litpic}{else/}{$pic.litpic}{/if}" alt="{$item.title}" style="padding-top:0;margin:0 auto;display:block"></a></div>
+    {/foreach}
+  </div>
+  <div class="swiper-pagination"></div>
+  <div class="swiper-button-next"></div>
+  <div class="swiper-button-prev"></div>
+</div>
+<script>
+  var swiper = new Swiper(".mySwiper", {
+    speed:1500,
+    autoplay: {
+      delay: 3000,
+      stopOnLastSlide: false,
+      disableOnInteraction: false,
+    },
+    loop: true, // 循环模式选项
+    pagination: {
+      el: '.swiper-pagination',
+    },
+    navigation: {
+      nextEl: ".swiper-button-next",
+      prevEl: ".swiper-button-prev",
+    },
+  });
+</script>
+<!--end banner-->
+<div class="layout business padding-big-bottom">
+  <div class="indexlist1 cpzx aos-init aos-animate" aos="fade-up" aos-easing="ease" aos-duration="700" aos-delay="100">
+  <div class="content listp"> 
+    <!--产品分类开始-->
+    <div class="nlist">
+      <h4 class="nt nt1"><a href="/arctype/2.html" title="产品中心">产品中心</a></h4>
+      <div class="TabTitle2">
+        <ul class="expmenu">
+          {foreach $nav as $key => $item}
+          {if $item.id == 2}
+          {foreach $item.son as $k => $v}
+          <li>
+            <div class="header"><a href="/arctype/{$v.id}.html" title="{$v.title}">{$v.title}</a></div>
+          </li>
+          {foreach $v.son as $x => $y}
+          <li>
+            <div class="headerson"><a href='/arctype/{$y.id}.html' title="{$y.title}">● {$y.title}</a></div>
+          </li>
+          {/foreach}
+          {/foreach}
+          {/if}
+          {/foreach}
+          <div style="width: 100%; height: 8px;"></div>
+        </ul>
+      </div>
+    </div>
+    <!--产品分类结束-->
+    <div class="cptp">
+      <ul>
+        {foreach $state as $key => $item}
+        <li>
+          <a href="/article/{$item.id}.html" title="{$item.title}">
+          <div class="pic"><img src="{if $item.litpic != null}{$item.litpic}{else/}{$pic.litpic}{/if}" alt="{$item.title}"></div><p>{$item.title}</p></a>
+        </li>
+        {/foreach}
+      </ul>
+    </div>
+  </div>
+</div>
+</div>
+<!--end 成功案例-->
+<!-- 手机站产品 -->
+<div class="layout padding-big-top padding-big-bottom pro listpic1">
+  <div class="padding-big-top">
+    <h1 class="padding-bottom text-center s1 ">产品中心</h1>
+    <h2 class="padding-big-bottom text-center s1"><span>——————    ——————</span></h2>
+    <div class="padding-big-top padding-big-bottom">
+      {foreach $state as $key => $item}
+      {if $key < 8}
+      <div class="xl6 xs6 xm4 xb4">
+        <div class="proitem"> <a href="/article/{$item.id}.html"> <img src="{if $item.litpic != null}{$item.litpic}{else/}{$pic.litpic}{/if}" alt="{$item.title}" class="fadein">
+          <h3 class="protext">{$item.title}</h3>
+          </a> </div>
+      </div>
+      {/if}
+      {/foreach}
+      <div class="clearfix"></div>
+      <div class="padding-big-top text-center"><a class="button more-btn2" href="/arctype/2.html">查看更多 → </a> </div>
+    </div>
+  </div>
+  <div style="height:10px;width: 100%; background-color:#ffffff"></div>
+</div>
+<!-- 公司优势 -->
+<div class="layout padding-big-top padding-big-bottom pro">
+  <div class="container padding-big-top padding-big-bottom">
+    <h1 class="padding-bottom text-center s1 ">公司优势</h1>
+    <h2 class="padding-big-bottom text-center s1"><span>——————    ——————</span></h2>
+    <div class="container padding-big-bottom" style="padding:0;">
+      <img src="{$pic.indexyoushi}">
+      <div class="clearfix"></div>
+    </div>
+  </div>
+</div>
+<!--end service-->
+<div class="layout about-bg">
+  <div class="container padding-big-top padding-big-bottom">
+    <div class="hidden-l hidden-s xm6 xb6 newsitem padding-big-top">
+      <img src="{$pic.about}" style="width:100%;padding-top:50px;"/>
+    </div>
+    <div class="xl12 xs12 xm6 xb6 about-box">
+      <h1 class="padding-bottom text-center s1">关于我们</h1>
+      <h2 class="padding-big-bottom text-center s1"><span>——————    ——————</span></h2>
+      {$syscon.about|raw|mb_substr=0,400,'utf-8'}<a class="margin-big-bottom" href="/arctype/1.html"> [MORE + ]</a>
+      <div class="hidden-l typelist padding-big">
+        <div class="hidden-l xs6 xm6 xb6"><a><span class="icon-cubes"></span>闪电发货</a></div>
+        <div class="hidden-l xs6 xm6 xb6"><a><span class="icon-cogs"></span>无忧退换</a></div>
+        <div class="hidden-l xs6 xm6 xb6"><a><span class="icon-check-circle"></span>&nbsp;正品保障</a></div>
+        <div class="hidden-l xs6 xm6 xb6"><a><span class="icon-coffee"></span>售后保障</a></div>
+        <div class="clearfix"></div>
+      </div>
+    </div>
+    <div class="clearfix"></div>
+  </div>
+</div>
+<!--end about-->
+<div class="layout case padding-big-top padding-big-bottom">
+  <div class="container padding-big-top padding-big-bottom" style="padding:0;">
+    <h1 class="padding-bottom text-center s1">仓储设备</h1>
+    <h2 class="padding-big-bottom text-center s1"><span>——————    ——————</span></h2>
+    <div class="padding-big-bottom caselist">
+      {foreach $art3 as $key => $item}
+      <div class="xl6 xs6 xm4 xb4 casebox">
+        <div class="caseitem">
+          <a href="/article/{$item.id}.html">
+            <img src="{if $item.litpic != null}{$item.litpic}{else/}{$pic.litpic}{/if}" alt="{$item.title}" >
+            <h3>{$item.title}</h3>
+          </a>
+        </div>
+      </div>
+      {/foreach}
+    </div>
+    <div class="clearfix"></div>
+    <div class="padding-big-top padding-big-bottom text-center"><a class="button more-btn" href="/arctype/3.html">查看更多 → </a> </div>
+  </div>
+</div>
+<div class="layout padding-big-top padding-big-bottom">
+  <div class="container padding-big-top padding-big-bottom">
+    <h1 class="-padding-bottom text-center s1">新闻动态</h1>
+    <h2 class="padding-big-bottom text-center s1"><span>——————    ——————</span></h2>
+    <div class="container -padding-big">
+      <div class="xl12 xs12 xm4 xb4 newsitem padding">
+        <div class="news-head bg1"><span class="icon-building"></span>公司新闻 </div>
+        <ul class="indexnews">
+          {foreach $art8 as $key => $item}
+          <li class="news-item2"> <a href="/article/{$item.id}.html" title="{$item.title}">
+            <div class="news-tit ">
+              <div class="float-left news-span1">
+                <div class="news-time">
+                  <div class="news-time-date"> <span>{$item.create_time|date='m'}</span>/<span>{$item.create_time|date='d'}</span> </div>
+                  <div class="news-time-year">{$item.create_time|date='Y'}</div>
+                </div>
+              </div>
+              <div class="float-left news-span2">
+                <div class="news-action ">
+                  <p class=" news-title ">{$item.title}</p>
+                  <p class="news-desc ">{$item.desc|mb_substr=0,100,'utf-8'}...</p>
+                </div>
+              </div>
+            </div>
+            </a> </li>
+            {/foreach}
+        </ul>
+      </div>
+      <div class="xl12 xs12 xm4 xb4 newsitem padding">
+        <div class="news-head bg2"><span class="icon-university"></span>行业新闻</div>
+        <ul class="indexnews">
+          {foreach $art9 as $key => $item}
+          <li class="news-item2"> <a href="/article/{$item.id}.html" title="{$item.title}">
+            <div class="news-tit">
+              <div class="float-left news-span1">
+                <div class="news-time">
+                  <div class="news-time-date"> <span>{$item.create_time|date='m'}</span>/<span>{$item.create_time|date='d'}</span> </div>
+                  <div class="news-time-year">{$item.create_time|date='Y'}</div>
+                </div>
+              </div>
+              <div class="float-left news-span2">
+                <div class="news-action ">
+                  <p class=" news-title ">{$item.title}</p>
+                  <p class="news-desc ">{$item.desc|mb_substr=0,100,'utf-8'}...</p>
+                </div>
+              </div>
+            </div>
+            </a> </li>
+            {/foreach}
+        </ul>
+      </div>
+      <div class="xl12 xs12 xm4 xb4 newsitem padding">
+        <div class="news-head  bg3"><span class="icon-graduation-cap"></span>产品知识</div>
+        <ul class="indexnews">
+          {foreach $art10 as $key => $item}
+          <li class="news-item2"> <a href="/article/{$item.id}.html">
+            <div class="news-tit ">
+              <div class="float-left news-span1">
+                <div class="news-time">
+                  <div class="news-time-date"> <span>{$item.create_time|date='m'}</span>/<span>{$item.create_time|date='d'}</span> </div>
+                  <div class="news-time-year">{$item.create_time|date='Y'}</div>
+                </div>
+              </div>
+              <div class="float-left news-span2">
+                <div class="news-action ">
+                  <p class=" news-title ">{$item.title}</p>
+                  <p class="news-desc ">{$item.desc|mb_substr=0,100,'utf-8'}...</p>
+                </div>
+              </div>
+            </div>
+            </a> </li>
+            {/foreach}
+        </ul>
+      </div>
+      <div class="clearfix"></div>
+    </div>
+  </div>
+</div>
+<!--end 新闻推荐--> 
+<div class="layout case padding-big-top padding-big-bottom">
+  <div class="container padding-big-top padding-big-bottom" style="padding:0;">
+    <h1 class="padding-bottom text-center s1">应用领域</h1>
+    <h2 class="padding-big-bottom text-center s1"><span>——————    ——————</span></h2>
+    <div class="padding-big-bottom caselist">
+      {foreach $art4 as $key => $item}
+      <div class="xl6 xs6 xm4 xb4 casebox">
+        <div class="caseitem"> <a href="/article/{$item.id}.html"> <img _height="284px" _width="373px" src="{if $item.litpic != null}{$item.litpic}{else/}{$pic.litpic}{/if}" alt="{$item.title}" >
+          <h3>{$item.title}</h3>
+          </a> </div>
+      </div>
+      {/foreach}
+    </div>
+    <div class="clearfix"></div>
+    <div class="padding-big-top padding-big-bottom text-center"><a class="button more-btn" href="/arctype/4.html">查看更多 → </a> </div>
+  </div>
+</div>
+{include file="common/footer"/}
+<button class="dayin">打印</button>
+<script>
+$(function(){
+  $(".dayin").click(function(){
+    console.log(1);
+    var element = document.getElementById('body');
+    var opt = {
+      margin:       1,
+      filename:     'myfile.pdf',
+      image:        { type: 'jpeg', quality: 0.98 },
+      html2canvas:  { scale: 2 },
+      jsPDF:        { unit: 'in', format: 'letter', orientation: 'portrait' }
+    };
+    // New Promise-based usage:
+    html2pdf().set(opt).from(element).save();
+  });
+});
+</script>
+</body>
+</html>

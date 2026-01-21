@@ -1,0 +1,17 @@
+<div class="layui-form-item" id="pics">
+  <div class="layui-form-label">多图上传：</div>
+  <div class="layui-input-block wbf80">
+    <div class="layui-upload">
+      <button type="button" class="layui-btn layui-btn-normal pull-left litpics"><i class="layui-icon layui-icon-upload"></i>多图上传</button>
+      <div class="pic-more">
+        <ul class="pic-more-upload-list" id="slide-pc-priview">
+          {if $data.litpics != null}
+          {foreach $data.litpics as $key => $item}
+          <li class="item_img"><div class="operate"><i class="toleft layui-icon"></i><i class="toright layui-icon"></i><i  class="close layui-icon"></i></div><img src="{$item}" class="img" ><input type="hidden" name="litpics[]" value="{$item}"/></li>
+          {/foreach}
+          {/if}
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>

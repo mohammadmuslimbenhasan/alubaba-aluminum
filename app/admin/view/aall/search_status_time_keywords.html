@@ -1,0 +1,76 @@
+<a class="layui-btn {if $keys.status == null} layui-btn-danger{else/} layui-btn-normal{/if}" href="/{$path}/user">全部</a>
+<a class="layui-btn {if $keys.status == 0 && $keys.status != null} layui-btn-danger{else/} layui-btn-normal{/if}" href="/{$path}/user?status=0">已禁用</a>
+<a class="layui-btn {if $keys.status == 1} layui-btn-danger{else/} layui-btn-normal{/if}" href="/{$path}/user?status=1">正常</a>
+<form  class="layui-form search-box">
+  <div class="layui-inline">
+    <label class="layui-form-label">会员状态：</label>
+    <div class="layui-inline w100">
+      <select name="status" lay-search>
+        <option value="" selected>全部状态</option>
+        <option value="1" {if $keys.status==1}selected{/if}>正常</option>
+        <option value="0" {if $keys.status==0 && $keys.status!=null}selected{/if}>已禁用</option>
+      </select>
+    </div>
+  </div>
+  <div class="layui-inline">
+    <label class="layui-form-label">选择时间：</label>
+    <div class="layui-input-inline">
+      <input type="text" name="time" class="layui-input" id="time" placeholder="请选择日期" readonly="readonly" value="{$keys.time}">
+    </div>
+  </div>
+  <div class="layui-inline">
+    <input type="text" name="keywords" placeholder="关键词搜索" class="layui-input keywords" value="{$keys.keywords}">
+  </div>
+  <button class="layui-btn" id="subbutton" lay-submit="">搜 索</button>
+  <a class="layui-btn" href="/{$path}/user">返回</a>
+</form>
+
+
+
+<!-- 控制器
+public function index(Request $request)
+{
+    $keys = ['status' => '', 'time' => '', 'keywords' => ''];
+    View::assign('keys', $keys);
+    $keys = $request->get();
+    if ($keys != null) {
+        $where = [];
+        // 状态检测
+        if (isset($keys['status']) and $keys['status'] != null) {
+            $where[] = ['status', '=', $keys['status']];
+        }else{
+            $keys['status'] = '';
+        }
+        // 时间段检测
+        if (isset($keys['time'])) {
+            if ($keys['time'] != null) {
+                $time1 = substr($keys['time'],0,10);
+                $time2 = substr($keys['time'],-10,10);
+                $time2 = date("Y-m-d", strtotime($time2) + 86400);
+            }else{
+                $time1 = "2024-01-01";
+                $time2 = date("Y-m-d",strtotime("+1 day"));
+                $keys['time'] = '';
+            }
+        }else{
+            $time1 = "2024-01-01";
+            $time2 = date("Y-m-d",strtotime("+1 day"));
+            $keys['time'] = '';
+        }
+        // 关键词检测
+        if (isset($keys['keywords']) and $keys['keywords'] != null) {
+            $where[] = ['id|name|mobile|address', 'like', '%' . $keys['keywords'] . '%'];
+        }else{
+            $keys['keywords'] = '';
+        }
+        View::assign('keys', $keys);
+        // 数据查询
+        $data = UserModel::where($where)->whereBetweenTime('create_time', $time1,$time2)->order('id', 'desc')->paginate(['list_rows' => 10, 'query' => $keys]);
+        View::assign('data', $data);
+        return View::fetch();
+    }
+    $data = UserModel::order('id', 'desc')->paginate(13);
+    View::assign('data', $data);
+    return View::fetch();
+}
+ -->

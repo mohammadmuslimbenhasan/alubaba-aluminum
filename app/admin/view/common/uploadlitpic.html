@@ -1,0 +1,32 @@
+<script>
+// layui单图上传litipic
+layui.use('upload', function(){
+  var upload = layui.upload;
+  //执行实例
+  var uploadInst = upload.render({
+    elem: '.litpic' //绑定元素
+    ,url: '/{$path}/uploadlitpic' //上传接口
+    ,accept: 'images' //允许上传的文件类型
+    ,number: 1 //上传的数量
+    ,size: 10240 //文件大小（KB）
+    ,exts: 'jpg|png|jpeg' // 文件格式
+    ,multiple: false //是否允许选择多个文件
+    ,before: function(obj) {
+      layer.msg('图片上传中...', {
+          icon: 16,
+          shade: 0.01,
+          time: 0
+        })
+    }
+    ,done: function(res){
+      layer.close(layer.msg());//关闭上传提示窗口
+      console.log(res);
+      if(res.status == 0) {
+        return layer.msg(res.msg);
+      }
+      $('#litpic').attr('value', res.msg);
+      $('.showpic').attr('src', res.msg).show('slow');
+    }
+  });
+});
+</script>

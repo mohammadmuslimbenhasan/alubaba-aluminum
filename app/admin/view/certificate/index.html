@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>证书管理</title>
+  <meta name="renderer" content="webkit">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="/static/layui/css/layui.css">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<div class="layui-layout layui-layout-admin">
+  {include file="common/head"/}
+  <div class="layui-body">
+    <!-- 内容主体区域 -->
+    <div class="layui-card">
+      <div class="layui-card-header box-header">
+        <a class="layui-btn" href="/{$path}/certificate/create">添加证书</a>
+        <!-- <span class="layui-btn createall layui-btn-danger" dataurl="/{$path}/certificate/createall">批量生成证书</span> -->
+        {include file="common/total"/}
+        <a class="layui-btn {if $keys.status == 2} layui-btn-danger{else/} layui-btn-normal{/if}" href="/{$path}/certificate?status=2">已生成</a>
+        <a class="layui-btn {if $keys.status == 1} layui-btn-danger{else/} layui-btn-normal{/if}" href="/{$path}/certificate?status=1">未生成{if $status1num > 0}<span class="layui-badge">{$status1num}</span>{/if}</i></a>
+        <form  class="layui-form search-box">
+          <input type="hidden" name="status" value="{$keys.status}">
+          <div class="layui-inline">
+            <label class="layui-form-label">证书模板：</label>
+            <div class="layui-input-inline">
+              <select name="category_id" lay-search>
+                <option value="" selected>全部模板</option>
+                {foreach $category as $key=>$item}
+                <option value="{$item.id}" {if $item.id == $keys.category_id}selected{/if}>[{$item.id}]{$item.title}</option>
+                {/foreach}
+              </select>
+            </div>
+          </div>
+          <div class="layui-inline">
+            <label class="layui-form-label">选择时间：</label>
+            <div class="layui-input-inline">
+              <input type="text" name="time" class="layui-input" id="time" placeholder="请选择日期" readonly="readonly" value="{$keys.time}">
+            </div>
+          </div>
+          <div class="layui-inline">
+            <input type="text" name="keywords" placeholder="请输入关键词" class="layui-input keywords" value="{$keys.keywords}">
+          </div>
+          <button class="layui-btn" lay-submit="">搜 索</button>
+          <a class="layui-btn" href="/{$path}/certificate">返回</a>
+        </form>
+      </div>
+      <div class="layui-card-body">
+        <form class="layui-form" method="post">
+          <table class="layui-table">
+            <colgroup>
+              <col width="50">
+              <col>
+            </colgroup>
+            <thead>
+              <tr>
+                <th><input type="checkbox" name="layTableCheckbox" lay-skin="primary" lay-filter="layTableAllChoose"></th>
+                <th>ID</th>
+                <th>编号</th>
+                <th>姓名</th>
+                <th>手机号</th>
+                <th>单位名称</th>
+                <th>证书类型</th>
+                <th>证书图片</th>
+                <th>证书操作</th>
+                <th>等级</th>
+                <th>状态</th>
+                <th>验证码次数</th>
+                <th>创建时间</th>
+                <th>操作</th>
+              </tr> 
+            </thead>
+            {foreach $data as $key=>$item}
+            <tbody>
+              <tr>
+                <td><input type="checkbox" class="checkbox" name="layTableCheckbox[]" value="{$item.id}" lay-skin="primary"></td>
+                <td>{$item.id}</td>
+                <td>{if $item.number==null}-{else/}{$item.number}{/if}</td>
+                <td>{if $item.name==null}-{else/}{$item.name}{/if}</td>
+                <td>{if $item.mobile==null}-{else/}{$item.mobile}{/if}</td>
+                <td>{if $item.unit==null}-{else/}{$item.unit}{/if}</td>
+                <td>[{$item.category_id}]{$item->category['title']}</td>
+                <td>{if $item.litpic != null}<span style="cursor: pointer;" datasrc="{$item.litpic}" dataalt="{$item.name}" class="openimg red">查看图片</span>{else /}未生成{/if}</td>
+                <td>
+                  {if $item.status==1}
+                  <span class="layui-btn createimg layui-btn-sm layui-bg-red" dataurl="/{$path}/certificate/createimg" dataid="{$item.id}">生成证书</span>
+                  {else/}
+                  <span class="layui-btn createimg layui-btn-sm layui-bg-red" dataurl="/{$path}/certificate/createimg" dataid="{$item.id}">重新生成</span>
+                  {/if}
+                </td>
+                <td>{if $item.level==null}-{else/}{$item.level}{/if}</td>
+                <td>{if $item.status==1}<span class="red">●未生成</span>{else/}<span class="green">●已生成</span>{/if}</td>
+                <td>{$item.num}</td>
+                <td>{$item.create_time}</td>
+                <td class="czbtnbox">
+                  <a class="layui-btn layui-btn-normal layui-btn-sm" href="/{$path}/certificate/{$item.id}/edit"><i class="layui-icon layui-icon-edit"></i>编辑</a>
+                  <a class="layui-btn layui-btn-danger layui-btn-sm del" href="/{$path}/certificate/{$item.id}" lay-event="del"><i class="layui-icon layui-icon-delete"></i>删除</a>
+                </td>
+              </tr>
+            </tbody>
+            {/foreach}
+          </table>
+          <!-- 分页 -->
+          {include file="common/page"/}
+          <!-- 全部删除 -->
+          <div class="deleteall">
+            <input type="hidden" name="db" value="certificate">
+            <button class="layui-btn layui-btn-danger" id="deleteall" dataurl="/{$path}/pub/deleteall">批量删除</button>
+          </div>
+          <div class="clear"></div>
+        </form>
+        <form class="layui-form layui-form-pane" lay-filter="import">
+          <div class="layui-form-item">
+            <div class="layui-inline">
+              <label class="layui-form-label">选择证书：</label>
+              <div class="layui-input-block">
+                <select name="category_id" lay-search>
+                  <option value="" selected>选择模板</option>
+                  {foreach $category as $key=>$item}
+                  <option value="{$item.id}" {if $item.id == $keys.category_id}selected{/if}>[{$item.id}]{$item.title}</option>
+                  {/foreach}
+                </select>
+              </div>
+            </div>
+            <div class="layui-inline">
+              <label class="layui-form-label file">选择文件：</label>
+              <div class="layui-input-block">
+                <input type="hidden" id="file" name="file" autocomplete="off" class="layui-input" placeholder="请上传文件">
+                <input type="text" id="filename" name="filename" autocomplete="off" class="layui-input file" placeholder="请上传文件">
+              </div>
+            </div>
+            <div class="layui-inline">
+              <input type="submit" class="layui-btn import" value="提交" dataurl="/{$path}/certificate/import"/>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+    <!-- 内容主体区域 -->
+  </div>
+</div>
+{include file="common/footer"/}
+<script>
+// layui文件上传file
+layui.use('upload', function(){
+  var upload = layui.upload;
+  //执行实例
+  var uploadInst = upload.render({
+    elem: '.file' //绑定元素
+    ,url: '/{$path}/uploadfile' //上传接口
+    ,accept: 'file' //允许上传的文件类型
+    ,number: 1 //上传的数量
+    ,size: 102400 //文件大小（KB）
+    ,exts: 'xlsx|xls' // 文件格式
+    ,multiple: false //是否允许选择多个文件
+    ,before: function(obj) {
+      layer.msg('文件上传中...', {
+          icon: 16,
+          shade: 0.01,
+          time: 0
+        })
+    }
+    ,done: function(res){
+      layer.close(layer.msg());//关闭上传提示窗口
+      console.log(res);
+      if(res.status == 0) {
+        return layer.msg(res.msg);
+      }
+      $('#file').attr('value', res.msg);
+      $('#filename').attr('value', res.filename);
+    }
+  });
+});
+</script>
+<script>
+$(function(){
+  $('.import').click(function(){
+    var url = $(this).attr('dataurl');
+    $.ajax({
+      url:url,
+      type:'POST',
+      data:$('.layui-form-pane').serialize(),
+      dataType:'json',
+      success:function(data){
+        console.log(data);
+        if(data.code == 1){
+          layer.open({
+            title:data.msg,
+            icon:1,
+            shade: false, // 不显示遮罩
+            content: data.content, // 捕获的元素
+            // area: ['300px', '200px'],
+            end: function(){
+              window.location.reload();
+            }
+          });
+        }else{
+          layer.open({
+            title:'操作失败',
+            content:data.msg,
+            icon:5,
+            anim:6
+          });
+        }
+      }
+    });
+    return false;
+  });
+});
+</script>
+<script>
+$(function(){
+  $('.createall').click(function(){
+    layer.msg('证书生成中...', {
+      icon: 16,
+      shade: 0.01,
+      time: 0
+    });
+    var url = $(this).attr('dataurl');
+    $.ajax({
+      url:url,
+      type:'POST',
+      dataType:'json',
+      success:function(data){
+        console.log(data);
+        layer.close(layer.msg()); //关闭上传提示窗口
+        if(data.code == 1){
+          layer.open({
+            title:data.msg,
+            icon:1,
+            shade: false, // 不显示遮罩
+            content: data.content, // 捕获的元素
+            // area: ['300px', '200px'],
+            end: function(){
+              window.location.reload();
+            }
+          });
+        }else{
+          layer.open({
+            title:'操作失败',
+            content:data.msg,
+            icon:5,
+            anim:6
+          });
+        }
+      }
+    });
+    return false;
+  });
+});
+</script>
+<script>
+$(function(){
+  $('.createimg').click(function(){
+    layer.msg('证书生成中...', {
+      icon: 16,
+      shade: 0.01,
+      time: 0
+    });
+    var url = $(this).attr('dataurl');
+    var id = $(this).attr('dataid');
+    $.ajax({
+      url:url,
+      type:'POST',
+      data:{id:id},
+      dataType:'json',
+      success:function(data){
+        console.log(data);
+        layer.close(layer.msg()); //关闭上传提示窗口
+        if(data.code == 1){
+          layer.msg(data.content,{
+            icon:6,
+            time:3000
+          },function(){
+            window.location.reload();
+          });
+        }else{
+          layer.open({
+            title:'操作失败',
+            content:data.msg,
+            icon:5,
+            anim:6
+          });
+        }
+      }
+    });
+    return false;
+  });
+});
+</script>
+<script>
+$(function(){
+  $('.openimg').click(function(){
+    console.log(1);
+    var src = $(this).attr('datasrc');
+    var alt = $(this).attr('dataalt');
+    layer.photos({
+      photos: {
+        "title": alt,
+        "start": 0,
+        "data": [
+          {
+            "alt": alt,
+            "pid": 5,
+            "src": src,
+          }
+        ]
+      },
+      footer: true // 是否显示底部栏 --- 2.8.16+
+    });
+  }); 
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>规则列表</title>
+  <meta name="renderer" content="webkit">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="/static/layui/css/layui.css">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<div class="layui-layout layui-layout-admin">
+  {include file="common/head"/}
+  <div class="layui-body">
+    <!-- 内容主体区域 -->
+    <div class="layui-card">
+      <div class="layui-card-header box-header">
+        <!-- <a class="layui-btn layuiadmin-btn-list" href="/{$path}/authRule/create">添加规则</a> -->
+        <a class="layui-btn layuiadmin-btn-list" href="/{$path}/authRule/create1">添加一级模块菜单</a>
+        <a class="layui-btn layuiadmin-btn-list" href="/{$path}/authRule/create2">添加二级菜单</a>
+        <a class="layui-btn layuiadmin-btn-list" href="/{$path}/authRule/adds">批量添加二级菜单</a>
+        <button class="layui-btn layui-btn-primary total-btn">共：<span>{$data|count}</span> 条</button>
+      </div>
+      <div class="layui-card-body">
+        <form  class="layui-form" method="post">
+          <table class="layui-table min-table">
+            <colgroup>
+              <col width="100">
+              <col>
+            </colgroup>
+            <thead>
+              <tr>
+                <th>规则ID</th>
+                <th>规则名称</th>
+                <th>校验</th>
+                <th>规则类型</th>
+                <th>控制器</th>
+                <th>跳转链接</th>
+                <th>创建时间</th>
+                <th class="w100">状态</th>
+                <th>排序</th>
+                <th class="w100">导航</th>
+                <th>操作</th>
+              </tr> 
+            </thead>
+            {foreach $data as $key=>$item}
+            <tbody>
+              <tr class="authtr">
+                <td>{$item.id}</td>
+                <td class="tl">
+                  {if $item.level == 1}
+                  <i class="layui-icon layui-icon-template-1"></i> {$item.title}
+                  {elseif $item.level == 2/}
+                  <i class="layui-icon layui-icon-circle-dot pl25"></i> {$item.title}
+                  {else/}
+                  <i class="layui-icon layui-icon-right pl50"></i> {$item.title}
+                  {/if}
+                </td>
+                <td class="layui-form"><input type="checkbox" name="type" lay-skin="switch" dataurl="/{$path}/authRule/status/{$item.id}" dataid="{$item.id}" lay-filter="type" status="{$item.type}" lay-text="是|否" {if $item.type == 1}checked{/if}></td>
+                <td>{if $item.level == 1}<span class="blue">项目</span>{elseif $item.level == 2 /}<span class="red">模块</span>{else /}<span class="green">操作</span>{/if}</td>
+                <td>{$item.name}</td>
+                <td>{if $item.level == 1}<span class="blue">总后台</span>{elseif $item.level == 2 /}<span class="red">一级菜单</span>{else /}<span><a href="{$item.linkurl}">{$item.linkurl}</a></span>{/if}</td>
+                <td>{$item.create_time|date="Y-m-d"}</td>
+                <td class="layui-form"><input type="checkbox" name="status" lay-skin="switch" dataurl="/{$path}/authRule/status/{$item.id}" dataid="{$item.id}" lay-filter="status" status="{$item.status}" lay-text="启用|禁用" {if $item.status == 1}checked{/if}></td>
+                <td><input type="text" class="layui-input input-sort" name="sort" value="{$item.sort}" dataid="{$item.id}" dataurl="/{$path}/authRule/sort/{$item.id}"></td>
+                <td class="layui-form"><input type="checkbox" name="status" lay-skin="switch" dataurl="/{$path}/authRule/menu/{$item.id}" dataid="{$item.id}" lay-filter="menu" status="{$item.menu}" lay-text="显示|隐藏" {if $item.menu == 1}checked{/if}></td>
+                <td class="czbtnbox">
+                  {if $item.level == 2}
+                  <a class="layui-btn layui-btn-normal layui-btn-sm" href="/{$path}/authRule/{$item.id}/edit1"><i class="layui-icon layui-icon-edit"></i>编辑</a>
+                  {elseif $item.level == 3/}
+                  <a class="layui-btn layui-btn-normal layui-btn-sm" href="/{$path}/authRule/{$item.id}/edit2"><i class="layui-icon layui-icon-edit"></i>编辑</a>
+                  {/if}
+                </td>
+              </tr>
+            </tbody>
+            {/foreach}
+          </table>
+        </form>
+      </div>
+    </div>
+    <!-- 内容主体区域 -->
+  </div>
+</div>
+{include file="common/footer"/}
+<script>
+//ajax+layui修改状态
+layui.use(['form'], function () { // 自动化加载
+  var form = layui.form;
+  form.on('switch(menu)', function(data){
+    var _this = $(this);
+    var x = data.elem.checked;//判断开关状态
+    if(x == false){
+      var menu = 0;
+    }else{
+      var menu = 1;
+    }
+    var id = $(this).attr('dataid');
+    var url = $(this).attr('dataurl');
+    $.ajax({
+      url:url,
+      type:'POST',
+      data:{id:id,menu:menu},
+      dataType:'json',
+      success:function(data){
+        // console.log(data);
+        if(data.code == 1){
+          layer.msg(data.msg,{
+            icon:6,
+            time:500
+          },function(){
+            // 完成后刷新页面
+            // window.location.reload();
+          });
+        }else{
+          layer.open({
+            title:'操作失败',
+            content:data.msg,
+            icon:5,
+            anim:6
+          });
+        }
+      }
+    });
+    return false;
+  });
+});
+</script>
+<script>
+//ajax+layui修改状态
+layui.use(['form'], function () { // 自动化加载
+  var form = layui.form;
+  form.on('switch(type)', function(data){
+    var _this = $(this);
+    var x = data.elem.checked;//判断开关状态
+    if(x == false){
+      var type = 0;
+    }else{
+      var type = 1;
+    }
+    var id = $(this).attr('dataid');
+    var url = $(this).attr('dataurl');
+    $.ajax({
+      url:url,
+      type:'POST',
+      data:{id:id,type:type},
+      dataType:'json',
+      success:function(data){
+        // console.log(data);
+        if(data.code == 1){
+          layer.msg(data.msg,{
+            icon:6,
+            time:500
+          },function(){
+            // window.location.reload();
+          });
+        }else{
+          layer.open({
+            title:'操作失败',
+            content:data.msg,
+            icon:5,
+            anim:6
+          });
+        }
+      }
+    });
+    return false;
+  });
+});
+</script>
+</body>
+</html>

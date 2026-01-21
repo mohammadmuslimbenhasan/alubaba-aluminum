@@ -1,0 +1,33 @@
+<form  class="layui-form search-box">
+  <div class="layui-inline">
+    <input type="text" name="keywords" placeholder="请输入关键词" class="layui-input keywords" value="{$keys.keywords}">
+  </div>
+  <button class="layui-btn" lay-submit="">搜 索</button>
+  <a class="layui-btn" href="/{$path}/links">返回</a>
+</form>
+
+<!-- 控制器文件
+public function index(Request $request)
+{
+    $keys = ['keywords' => ''];
+    View::assign('keys', $keys);
+    $keys = $request->get(['keywords']);
+    if ($keys != null) {
+        $where = [];
+        // 关键词检测
+        if (isset($keys['keywords']) and $keys['keywords'] != null) {
+            $where[] = ['id|title|linkurl', 'like', '%' . $keys['keywords'] . '%'];
+        }else{
+            $keys['keywords'] = '';
+        }
+        View::assign('keys', $keys);
+        // 数据查询
+        $data = LinksModel::where($where)->order('id', 'desc')->paginate(['list_rows' => 10, 'query' => $keys]);
+        View::assign('data', $data);
+        return View::fetch();
+    }
+    $data = LinksModel::order('id', 'desc')->paginate(13);
+    View::assign('data', $data);
+    return View::fetch();
+}
+-->

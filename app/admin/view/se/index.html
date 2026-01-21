@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>SESSION</title>
+  <meta name="renderer" content="webkit">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="/static/layui/css/layui.css">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<div class="layui-layout layui-layout-admin">
+  {include file="common/head1"/}
+  <div class="layui-body se">
+    <!-- 内容主体区域 -->
+    <div class="layui-card">
+      <div class="layui-card-header">当前SESSION</div>
+      <div class="layui-card-body">
+        <?php
+        //session(null);
+        dump(session('')); 
+        ?>
+      </div>
+    </div>
+    {if session('?admin')}
+    <div class="layui-card">
+      <div class="layui-card-header">写入SESSION</div>
+      <div class="layui-card-body">
+        <form class="layui-form" action="/{$path}/se/add" method="POST">
+          <div class="layui-form-item">
+            <label class="layui-form-label">参数：</label>
+            <div class="layui-input-inline">
+              <input type="text" name="add1" required lay-verify="required" placeholder="请输入SESSION参数" autocomplete="off" class="layui-input">
+            </div>
+            <label class="layui-form-label">值：</label>
+            <div class="layui-input-inline">
+              <input type="text" name="add2" lay-verify="" placeholder="请输SESSION值" autocomplete="off" class="layui-input">
+            </div>
+            <label class="layui-form-label w10"></label>
+            <div class="layui-input-inline">
+              <button type="submit" class="layui-btn add layui-btn layui-btn-normal" lay-submit="">写入SESSION</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+    <div class="layui-card">
+      <div class="layui-card-header">清除SESSION</div>
+      <div class="layui-card-body">
+        <form class="layui-form" action="/{$path}/se/del" method="POST">
+          <div class="layui-form-item">
+            <label class="layui-form-label">参数：</label>
+            <div class="layui-input-inline">
+              <input type="text" name="del" lay-verify="required" placeholder="请输入SESSION参数" autocomplete="off" class="layui-input">
+            </div>
+            <label class="layui-form-label w10"></label>
+            <div class="layui-input-inline">
+              <button type="submit" class="layui-btn del1 layui-btn layui-btn-warm" lay-submit="">清除SESSION</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+    <div class="layui-card">
+      <div class="layui-card-header">清空SESSION</div>
+      <div class="layui-card-body">
+        <button type="button" class="layui-btn layui-btn-danger delall">清空SESSION</button>
+      </div>
+    </div>
+    {/if}
+    <!-- /页面主要内容 -->
+  </div>
+    <!-- 内容主体区域 -->
+  </div>
+</div>
+{include file="common/footer"/}
+<script>
+// 添加
+$(function(){
+  $('.add').click(function(){
+    $.ajax({
+      url:"/{$path}/se/add",
+      type:'POST',
+      data:$('form').serialize(),
+      dataType:'json',
+      success:function(data){
+        // console.log(data);
+        if(data.code == 1){
+          layer.msg(data.msg,{
+            icon:6,
+            time:1000
+          },function(){
+            window.location.reload();
+          });
+        }else{
+          layer.open({
+            title:'操作失败',
+            content:data.msg,
+            icon:5,
+            anim:6
+          });
+        }
+      }
+    });
+    return false;
+  });
+});
+// 清除
+$(function(){
+  $('.del1').click(function(){
+    $.ajax({
+      url:"/{$path}/se/del",
+      type:'POST',
+      data:$('form').serialize(),
+      dataType:'json',
+      success:function(data){
+        console.log(data);
+        if(data.code == 1){
+          layer.msg(data.msg,{
+            icon:6,
+            time:500
+          },function(){
+            // 完成后刷新页面
+            window.location.reload();
+          });
+        }else{
+          layer.open({
+            title:'操作失败',
+            content:data.msg,
+            icon:5,
+            anim:6
+          });
+        }
+      }
+    });
+    return false;
+  });
+});
+// 清空
+$(function(){
+  $('.delall').click(function(){
+    $.ajax({
+      url:"/{$path}/se/delall",
+      type:'POST',
+      dataType:'json',
+      success:function(data){
+        // console.log(data);
+        if(data.code == 1){
+          layer.msg(data.msg,{
+            icon:6,
+            time:500
+          },function(){
+            // 完成后刷新页面
+            window.location.reload();
+          });
+        }else{
+          layer.open({
+            title:'操作失败',
+            content:data.msg,
+            icon:5,
+            anim:6
+          });
+        }
+      }
+    });
+    return false;
+  });
+});
+</script>
+</body>
+</html>
